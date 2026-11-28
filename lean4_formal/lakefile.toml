@@ -1,0 +1,6 @@
+name = "ContinuousOntology"
+version = "0.1.0"
+defaultTargets = ["ContinuousOntology"]
+
+[[lean_lib]]
+name = "ContinuousOntology"

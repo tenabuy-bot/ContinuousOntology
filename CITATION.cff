@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, or accompanying manuscripts, please cite this archive as below."
+type: software
+title: "Continuous Ontology Causal-Growth Framework (v1.6): Complete Trilogy Manuscripts, Reproducible Numerical Verification (16/16), Horndeski KGB / Vainshtein Screening, 2-Loop Connes/Pati-Salam RGE, and Lean 4 Formalization"
+version: 1.6.0
+date-released: 2026-11-28
+authors:
+  - family-names: "Xiong"
+    given-names: "Wei"
+    alias: "熊巍"
+license: MIT
+keywords:
+  - causal set theory
+  - Rideout-Sorkin sequential growth
+  - Benincasa-Dowker operator
+  - classical-quantum gravity
+  - gravitational decoherence
+  - BMV experiment
+  - dynamical dark energy
+  - Horndeski Kinetic Gravity Braiding
+  - Vainshtein screening
+  - DESI DR2
+  - Planck PR4 lensing
+  - Pantheon+
+  - DES-Dovekie
+  - Connes spectral triple
+  - Pati-Salam unification
+  - Lean 4 formal verification
+abstract: >-
+  Complete bit-reproducible computational, cosmological, particle-physics RGE, and Lean 4.36.0
+  formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth
+  Framework (v1.6). Includes three decoupled journal-ready LaTeX manuscripts (Paper A [gr-qc]
+  on ghost-free 5-layer causal-set gravity, non-perturbative discrete-jump CQ decoherence, and
+  Rideout-Sorkin complex-action selection of eta=1/2; Paper B [astro-ph.CO] on horizon
+  bulk-trace equipartition gamma=1/6, explicit KYY/Bellini-Sawicki Horndeski KGB reconstruction
+  with Vainshtein screening, Pure-Geometry Obstruction, Sorkin stochastic Lambda MC, full-Boltzmann
+  CAMB 2.0.5 CMB, Pantheon+/DES-Dovekie, emcee MCMC, and horizon GSL theorem; Paper C [hep-ph]
+  on 3+1D chiral gauge no-go audits, Connes 32x32 spectral triple, exact 2-loop PDG 2024 singlet
+  sigma RGE vacuum stabilization, and zero-SUSY Pati-Salam exact unification), 15 verified Python
+  scripts, 14 figures, official public cosmological datasets, and an 8-module zero-sorry Lean 4
+  formalization.

@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{xcolor}
+
+\geometry{margin=2.4cm}
+\graphicspath{{./}{../}{../figures/}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\title{\bfseries Ghost-Free Five-Layer Causal-Set Gravity, Endogenous Discrete-Jump Classical-Quantum Decoherence, and Parameter-Free Falsification Locks}
+
+\author{Wei Xiong\thanks{Independent researcher. Correspondence and reproducible software/Lean~4 archive available via the companion Zenodo/GitHub release.}}
+
+\date{November 28, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We investigate a strictly $(3+1)$-dimensional discrete causal-set framework in which spacetime geometry arises from a past-finite partial order $(\mathcal{C},\prec)$ undergoing irreversible growth while matter fields evolve unitarily in local Hilbert spaces, coupled to the classical metric channel through a completely positive, trace-preserving (CPTP) discrete-jump classical-quantum (CQ) master equation. We establish three rigorous results backed by reproducible numerical verification and zero-\texttt{sorry} Lean~4 machine proofs. First, by computing the exact static Fourier symbols of four-dimensional Benincasa--Dowker (BD) and Aslanbeigi--Saravani--Sorkin (ASS) causal-set d'Alembertians to 15-digit cancellation-free precision, we prove a \emph{UV Plateau No-Go Theorem}: directly inverting any finite-layer operator $\bar{B}_{\ell_k}^{(L)}\Phi = 4\pi G\rho$ ($L \ge 4$) inevitably produces short-range gravitational \emph{enhancement} (up to $1.26\times$), an attractive $\delta^{(3)}(\mathbf{r})$ contact singularity, and quintically divergent spontaneous heating $\int k^4 dk = \infty$. Instead, composing the Johnston retarded causal-chain propagator $K_R$ with the minimal log-free five-layer operator $B_{\ell_k}^{(5)}$ (exact integer weights $[4,-56,+164,-176,+64]$) yields a strictly ghost-free, monotonically softening bidirectional propagator $\tilde{G}_{\mathrm{CQ\text{-}ASS5}}(k) = [\tilde{B}_{\ell_k}^{(5)}(k)]^2/k^6 \sim \frac{32}{3\ell_k^4 k^6}$ that matches the sixth-order regularized operator at $\lambda_{\mathrm{eff}} = 0.5558\,\ell_k$ within $1.67\%$ globally in momentum space ($2.58\%$ in force). Combined with the Cohen--Kaplan--Nelson holographic bound, this fixes the mesoscopic nonlocality scale with zero free parameters to $\ell_k = 42.12\,\mu\mathrm{m}$ ($\lambda_{\mathrm{eff}} = 23.41\,\mu\mathrm{m}$; sharp-cutoff Pad\'e value $22.60\,\mu\mathrm{m}$), while 4D Minkowski causal-diamond Poisson sprinkling Monte Carlo bounds the Malament continuum-metric error to $\delta V/V = 1.47\times 10^{-61}$. Second, after eliminating three passive or curvature-based causal-set decoherence channels across 160 orders of magnitude, we derive the Newtonian phase shift and Di\'osi decoherence directly from exponential causal-set action-weighted Kraus jump operators and prove the exact \emph{non-perturbative trade-off inequality} $\Gamma_{\mathrm{jump}}/\omega_{\mathrm{eff}} \ge 1$ for arbitrary finite jump amplitudes, confirmed by exact $4\times 4$ Bose--Marletto--Vedral (BMV) density-matrix evolution ($\mathcal{N}(t)\equiv 0$) and $20{,}000$ continuous-time Gillespie trajectories. Auditing Rideout--Sorkin classical sequential growth (CSG) directly proves a \emph{Real-Weighting No-Go} (purely real transition weights $t_k>0$ yield $\omega_{\mathrm{eff}}\equiv 0$), shows constant-$p$ transitive percolation collapses to 1D posts rather than locking $d_{\mathrm{MM}}=4$, and establishes that complexifying the causal-set step by phase angle $\theta$ maps $\eta(\theta)=\frac{1}{2}\cot\theta$ and $\Gamma_{\mathrm{CQ}}/\omega_{\mathrm{grav}}=1/\sin(2\theta)$, uniquely selecting $\eta = 1/2$ via Wick self-duality ($\theta=\pi/4$), measurement--disturbance equipartition, and minimum total CQ entropy production (with finite-step shift $\theta_{\mathrm{opt}}(s)=\frac{\pi}{4}+\frac{1}{12}s^2$). Third, the zero-parameter model clears six experimental walls---E\"ot-Wash 2020 ($0.796\times$), Majorana/XENONnT heating ($1.49\times 10^{-31}\,\mathrm{W/kg}$), 13.8~Gyr thermal history, neutron-star heating ($0.42\,\mathrm{W}$), MICROSCOPE WEP ($2.80\times 10^{-24}$), and LISA Pathfinder ($\eta \ge 5.26\times 10^{-11}$)---and delivers two zero-escape falsification locks: short-range parallel-plate softening exceeding the E\"ot-Wash 2020 threshold by $1.11\times$ at $40\,\mu\mathrm{m}$ ($1.47\times$ at $30\,\mu\mathrm{m}$, $1.97\times$ at $20\,\mu\mathrm{m}$), and an absolute BMV decoherence ceiling $\tau_{\mathrm{dec}} \le 0.4139\,\mathrm{s}$ with strictly vanishing gravitational entanglement.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Causal set theory; Benincasa--Dowker operator; classical-quantum gravity; gravitational decoherence; short-range gravity; BMV experiment; Lean~4 formal verification.
+
+\section{Introduction}
+\label{sec:intro}
+
+Whether the gravitational field must be quantized or can remain fundamentally classical while interacting consistently with quantum matter is now approaching decisive experimental testability through both sub-50\,$\mu\mathrm{m}$ short-range torsion balances \cite{Lee2020EotWash} and mesoscopic gravitationally induced entanglement proposals (Bose--Marletto--Vedral, BMV) \cite{Bose2017,Marletto2017}. Recent breakthroughs in postquantum classical-quantum (CQ) gravity \cite{Oppenheim2023PRX,Oppenheim2023NatComm} demonstrate that consistent, completely positive, trace-preserving (CPTP), no-signaling dynamics coupling classical spacetime to quantum matter exist—provided the gravitational channel necessarily induces both quantum decoherence and classical gravitational diffusion governed by a strict trade-off inequality.
+
+Simultaneously, causal set theory \cite{Bombelli1987,Surya2019} offers a minimalist, strictly $(3+1)$-dimensional discrete ontology in which Lorentzian geometry emerges from a locally past-finite partial order $(\mathcal{C},\prec)$ via Malament's theorem \cite{Malament1977} and volume-counting correspondence $N(V)=V/\ell_P^4$. However, bridging discrete causal sets to realistic laboratory gravity and CQ decoherence faces three severe obstacles that are routinely glossed over in phenomenological models:
+\begin{enumerate}
+  \item \emph{Ultraviolet failure of naive causal-set operator inversion:} Smearing the four-dimensional Benincasa--Dowker (BD) d'Alembertian \cite{Benincasa2010,Aslanbeigi2014} over a mesoscopic nonlocality scale $\ell_k \gg \ell_P$ suppresses discrete Poisson curvature fluctuations, yet directly inverting $\bar{B}_{\ell_k}^{(L)}\Phi = 4\pi G\rho$ fails catastrophically in the ultraviolet.
+  \item \emph{Microscopic origin of CQ decoherence and non-perturbative loopholes:} Purely passive spacetime discreteness noise is far too weak to collapse mesoscopic superpositions, while naive event-birth models violate the equivalence principle by dozens of orders of magnitude. Moreover, it has remained open whether finite-step, non-Gaussian discrete Poisson jumps could evade the continuous CQ decoherence-versus-entanglement bound.
+  \item \emph{Parameter smuggling:} Phenomenological regularization scales fitted post hoc to the $52\,\mu\mathrm{m}$ E\"ot-Wash bound \cite{Lee2020EotWash} or ad-hoc colored-noise cutoffs evade falsification rather than yielding sharp experimental verdicts.
+\end{enumerate}
+
+In this work we resolve all three issues within a single zero-parameter $(3+1)$-dimensional causal-set CQ architecture, explicitly exposing every dead route we eliminated and formally verifying the core algebraic and non-perturbative theorems in Lean~4.36.0 with zero \texttt{sorry}s and zero custom axioms.
+
+\section{Axiomatic Foundation and Vertical--Horizontal Separation}
+\label{sec:axioms}
+
+Following the dimensionless-ratio discipline of Duff, Okun, and Veneziano, we adopt natural Planck units ($\ell_P = t_P = \hbar = 1$) at the axiomatic level and restore SI units only when confronting laboratory experiments. The framework rests on three formalizable axioms strictly in $3+1$ dimensions (no extra dimensions, no supersymmetry, no string compactifications):
+
+\begin{itemize}
+  \item \textbf{Axiom A1 (Past-Finite Discrete Causal Set):} Fundamental spacetime is a countable strict partial order $(\mathcal{C},\prec)$ that is irreflexive ($\neg(x\prec x)$), transitive ($x\prec y \wedge y\prec z \Rightarrow x\prec z$), and locally past-finite ($\forall x\in\mathcal{C},\; |\{y\in\mathcal{C}\mid y\prec x\}|<\infty$). Asymmetry and the absence of closed timelike cycles follow directly from irreflexivity and transitivity.
+  \item \textbf{Axiom A2 (Irreversible Causal Growth and Continuum Limit):} The causal set grows strictly irreversibly via order-preserving, past-closed embeddings $\iota:\mathcal{C}_1\hookrightarrow \mathcal{C}_2$ that introduce at least one new element never lying in the past of existing elements. Macroscopic Poisson sprinklings approximate a $(3+1)$-dimensional Lorentzian manifold $(\mathcal{M},g_{\mu\nu})$ determined up to conformal factor by $\prec$ (Malament's theorem) and conformal volume by counting $N(V)=V/\ell_P^4$.
+  \item \textbf{Axiom A3 (Vertical--Horizontal Separation):} Matter and Standard Model gauge excitations (\emph{horizontal sector}) evolve unitarily in local Hilbert spaces along fundamental Planckian causal links, whereas the gravitational metric/potential (\emph{vertical sector}) is carried by the classical irreversible causal order and couples back to $\hat{T}_{\mu\nu}$ via a CPTP discrete-jump CQ master equation.
+\end{itemize}
+
+Structurally, the horizontal--vertical factorization of Axiom~A3 is mandated by the Coleman--Mandula theorem \cite{Coleman1967} and elementary Lie-algebraic invariants: the maximal compact subalgebra of $\mathfrak{so}(3,1)$ is $\mathfrak{so}(3)$ ($\dim=3$, $\mathrm{rank}=1$), which cannot embed the compact Standard Model algebra $\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak{u}(1)$ ($\dim=12$, $\mathrm{rank}=4$). Furthermore, as we quantify in Sec.~\ref{sec:walls}, smearing horizontal gauge interactions at the vertical gravitational scale $\ell_k = 42.12\,\mu\mathrm{m}$ ($\hbar c/\ell_k = 4.685\,\mathrm{meV}$) would contradict LHC $13.6\,\mathrm{TeV}$ data by $2.90\times 10^{15}\times$, forcing the two sectors to live at distinct coarse-graining scales.
+
+\section{4D Causal-Set Operators, the UV Plateau No-Go Theorem, and Ghost-Free Five-Layer Gravity}
+\label{sec:p1}
+
+\subsection{Exact Static Fourier Symbols and the UV Plateau No-Go Theorem}
+
+In $(3+1)$-dimensional Minkowski spacetime, the continuum expectation value of an $L$-layer smeared Benincasa--Dowker / Aslanbeigi--Saravani--Sorkin (BD/ASS) causal-set d'Alembertian \cite{Benincasa2010,Aslanbeigi2014} at nonlocality scale $\ell_k$ acts on a static potential ($k_0 = 0$, $|\mathbf{k}| = k$) with exact Fourier symbol
+\begin{equation}
+  \tilde{B}_{\ell_k}^{(L)}(k) = \frac{a_L}{\ell_k^2} + \frac{4\pi}{k\ell_k^6}\int_0^\infty d\tau\,\tau^2 K_1(k\tau)\,e^{-\xi}\sum_{m=0}^{L-1} w_m \xi^m,
+  \qquad \xi = \frac{\pi}{24}\frac{\tau^4}{\ell_k^4},
+  \label{eq:bd_symbol}
+\end{equation}
+where $K_1$ is the modified Bessel function of the second kind. Defining the normalized integer layer weights $c_m = m!\,w_m / (4/\sqrt{6})$, continuum flat-space convergence $\tilde{B}_{\ell_k}^{(L)}(k) = -k^2 + \mathcal{O}(k^4\ln k)$ requires annihilation of the three half-integer and integer gamma moments $s \in \{1/2, 1, 3/2\}$:
+\begin{equation}
+  \sum_{m=0}^{L-1} c_m \frac{\Gamma(m+s)}{m!\,\Gamma(s)} = 0 \quad (s = \tfrac{1}{2}, 1, \tfrac{3}{2}).
+  \label{eq:bd_moments}
+\end{equation}
+For the minimal 4-layer BD operator ($L=4$), the unique integer solution is $c^{(4)} = [4, -36, +64, -32]$ with UV constant $a_4 = -4/\sqrt{6}$. However, its $s=2$ moment—which governs the infrared $k^4 \ln(k\ell_k)$ term—fails to vanish:
+\begin{equation}
+  \sum_{m=0}^{3} c_m^{(4)} (m+1) = 4(1) - 36(2) + 64(3) - 32(4) = -4 \neq 0.
+\end{equation}
+This non-vanishing $k^4\ln k$ term induces a slow $1/r^3$ power-law tail in real space. Moving to the minimal log-free 5-layer ASS operator ($L=5$), imposing the fourth moment condition $s=2$ uniquely yields the integer weights
+\begin{equation}
+  c^{(5)} = [4, -56, +164, -176, +64], \qquad a_5 = -\frac{8}{\sqrt{6}},
+  \label{eq:ass5_weights}
+\end{equation}
+which cancel all four moments $s \in \{1/2, 1, 3/2, 2\}$ identically to zero.
+
+\begin{theorem}[UV Plateau No-Go Theorem for Direct Causal-Set Operator Inversion]
+\label{thm:uv_nogo}
+For every finite-layer 4D causal-set d'Alembertian ($L \ge 4$), the integral in Eq.~\eqref{eq:bd_symbol} vanishes as $k\ell_k \to \infty$ by the Riemann--Lebesgue lemma, so $\tilde{B}_{\ell_k}^{(L)}(k) \to a_L/\ell_k^2 < 0$. Consequently, any direct inversion $\tilde{G}_{\mathrm{inv}}(k) = 1/(-\tilde{B}_{\ell_k}^{(L)}(k))$ satisfies:
+\begin{enumerate}
+  \item \emph{Short-range gravitational enhancement:} For all $k > \sqrt{2|a_L|}/\ell_k$, $\tilde{G}_{\mathrm{inv}}(k) > 1/k^2$ (peaking at $1.26\times$ Newtonian force in real space for $L=4$), accompanied by an attractive $\delta^{(3)}(\mathbf{r})$ contact singularity at $r=0$.
+  \item \emph{Quintic spontaneous-heating divergence:} The point-nucleon CQ heating integrand satisfies $k^4 \tilde{G}_{\mathrm{inv}}(k) \ge \frac{\ell_k^2}{2|a_L|}k^4$, so $\int_0^\infty k^4 \tilde{G}_{\mathrm{inv}}(k)\,dk = \infty$.
+\end{enumerate}
+\end{theorem}
+
+Direct numerical evaluation using exact small-$k$ $K_1(z)$ subtraction (eliminating catastrophic infrared cancellation to $10^{-15}$ precision; see \texttt{p1\_bd\_operator\_derivation.py}) confirms Theorem~\ref{thm:uv_nogo} for all $L \in \{4, 5, 6a, 6b\}$.
+
+\subsection{Ghost-Free Composite Propagator $\mathcal{F}_{\ell_k}^{(5)} = K_R \circ B_{\ell_k}^{(5)}$ and 1.67\% Pad\'e Isomorphism}
+
+The resolution comes natively from causal-set dynamics without adding extra fields or higher-derivative denominator poles. Composing the Johnston retarded causal-chain Green's function $K_R$ \cite{Johnston2009} (whose continuum limit is $\Box_R^{-1}$, with unique physical pole at $p^2=0$) with the minimal log-free 5-layer operator $B_{\ell_k}^{(5)}$ defines the retarded causal-set form factor $\mathcal{F}_{\ell_k}^{(5)} = K_R \circ B_{\ell_k}^{(5)}$, with static dimensionless symbol
+\begin{equation}
+  f_{\mathrm{ASS5}}(k\ell_k) \equiv -\frac{\tilde{B}_{\ell_k}^{(5)}(k)}{k^2} \in (0, 1],
+  \qquad f_{\mathrm{ASS5}}(u) \underset{u\to\infty}{\sim} \frac{8}{\sqrt{6}\,u^2}.
+\end{equation}
+Applying $\mathcal{F}_{\ell_k}^{(5)}$ symmetrically to both the classical source-to-metric and metric-to-matter couplings of the CQ master equation yields the static gravitational propagator
+\begin{equation}
+  \tilde{G}_{\mathrm{CQ\text{-}ASS5}}(k) = \frac{\big[f_{\mathrm{ASS5}}(k\ell_k)\big]^2}{k^2}
+  = \frac{\big[\tilde{B}_{\ell_k}^{(5)}(k)\big]^2}{k^6}
+  \;\underset{k\to\infty}{\sim}\; \frac{32}{3\,\ell_k^4 k^6}.
+  \label{eq:g_cq_ass5}
+\end{equation}
+
+Equation~\eqref{eq:g_cq_ass5} achieves four simultaneous properties that no other finite-layer operator ($L=4$ or $L=6b$) satisfies:
+\begin{itemize}
+  \item \emph{Strict absence of Ostrogradsky ghosts:} Because $\tilde{B}_{\ell_k}^{(5)}$ resides in the \emph{numerator} rather than the denominator, the retarded propagator has no complex or tachyonic poles in the upper half frequency plane.
+  \item \emph{UV-finite spontaneous heating:} The integrand $k^4 \tilde{G}_{\mathrm{CQ\text{-}ASS5}}(k) \sim k^{-2}$ converges absolutely with dimensionless integral $I_{\mathrm{heat}}^{\mathrm{ASS5}} = 1.58439$.
+  \item \emph{Strict monotonic short-range softening:} Unlike $L=4$ (whose $1/r^3$ tail violates E\"ot-Wash 2020 at $1.176\times$) and $L=6b$ (which exhibits Gibbs ringing overshoots), $L=5$ produces purely monotonic short-range softening.
+  \item \emph{Global $1.67\%$ Pad\'e isomorphism:} The sixth-order regularized Poisson operator $\nabla^2(1-\lambda_{\mathrm{eff}}^2\nabla^2)^2\Phi = 4\pi G\rho$, whose exact real-space potential is $V_6(r) = -\frac{Gm_1m_2}{r}[1-(1+\frac{r}{2\lambda_{\mathrm{eff}}})e^{-r/\lambda_{\mathrm{eff}}}]$, is the optimal rational $[0/2]$ Pad\'e approximant to $[f_{\mathrm{ASS5}}(k\ell_k)]^2$ at $\lambda_{\mathrm{eff}} = 0.5558\,\ell_k$, with maximum global error $\mathbf{1.67\%}$ in momentum space and $\mathbf{2.58\%}$ in real-space force (Fig.~\ref{fig:p1}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p1_bd_operator_verdict.png}
+  \caption{Four-panel numerical verdict for P1 (\texttt{p1\_bd\_operator\_derivation.py}): (a)~Exact static Fourier symbols showing the UV plateau No-Go for direct inversion vs.\ monotonic softening of $[f_{\mathrm{ASS5}}]^2$ and its $1.67\%$ Pad\'e isomorphism to the 6th-order operator; (b)~Real-space Newtonian force ratio showing $1.26\times$ enhancement for inverted BD and pure monotonic softening for composite ASS\_L5; (c)~Exact finite-plate E\"ot-Wash 2020 torque-bound comparison across $d=20\text{--}60\,\mu\mathrm{m}$; (d)~4D Minkowski causal-diamond Poisson sprinkling Monte Carlo confirming $\sigma \propto \epsilon^{0.578}$ and $1.649\times$ overlap correlation.}
+  \label{fig:p1}
+\end{figure}
+
+\subsection{Zero-Parameter CKN Holographic Scale and 4D Poisson Sprinkling Error Budget}
+
+Imposing the Cohen--Kaplan--Nelson (CKN) holographic UV--IR consistency bound \cite{Cohen1999}—that the UV vacuum energy of the single longitudinal gravitational scalar mode within a Hubble volume $L_H^3$ does not exceed the horizon black-hole mass $L_H/(2G)$—eliminates the free scale $\ell_k$ entirely:
+\begin{itemize}
+  \item Under a sharp physical cutoff at the softening scale $k \le 1/\lambda_{\mathrm{eff}}$, $\lambda_{\mathrm{CKN}} = (6\pi)^{-1/4}\sqrt{\ell_P L_H} = \mathbf{22.60\,\mu\mathrm{m}}$ ($\ell_k = 40.67\,\mu\mathrm{m}$).
+  \item Under the self-consistent smooth third-power ASS\_L5 integral $\int_0^\infty u^3 [f_{\mathrm{ASS5}}(u)]^3 du = 3.0132$, we obtain $\ell_k^{\mathrm{CKN}} = \mathbf{42.12\,\mu\mathrm{m}}$ ($\lambda_{\mathrm{eff}} = 23.41\,\mu\mathrm{m}$, agreeing with the sharp cutoff within $3.6\%$).
+  \item \emph{Honest cutoff caveat:} Integrating raw $[f_{\mathrm{ASS5}}]^2 \sim k^{-4}$ logarithmically all the way to $k_{\mathrm{Pl}}$ yields $\ell_k = 166.19\,\mu\mathrm{m}$, which exceeds the E\"ot-Wash upper limit ($45.93\,\mu\mathrm{m}$) and is ruled out. Thus the CKN determination strictly requires the UV mode density to fall at least as $k^{-6}$ or cut off at $1/\lambda_{\mathrm{eff}}$.
+\end{itemize}
+
+To quantify the continuum-limit Malament error of a discrete causal set, we performed direct 4D Minkowski causal-diamond Poisson sprinkling Monte Carlo ($T=3.2$, $\ell_k=1$, $\rho_0 \in [10,80]$). The discrete operator reproduces exact analytic expectations ($\langle B_\epsilon^{(4)}[1]\rangle = +0.046\pm 0.078$ vs.\ $0$; $\langle B_\epsilon^{(4)}[x_1^2/2]\rangle = +0.524\pm 0.019$ vs.\ $+0.50014$), confirms the variance scaling $\sigma \propto \epsilon^{0.578}$ (theory $0.500$, $\epsilon = (\ell_P/\ell_k)^4$), and calibrates the two-point overlapping-interval correlation factor to $1.649\times$ Campbell's independent estimate. Table~\ref{tab:malament} summarizes the resulting continuum error budget: bare Planckian discreteness ($\ell_k = \ell_P$) suffers catastrophic curvature noise $3.14\times 10^9\,\mathrm{m}^{-2}$ even after Hubble averaging (mathematically forcing $\ell_k \gg \ell_P$), whereas at $\ell_k = 42.12\,\mu\mathrm{m}$ the Malament metric error drops to $1.47\times 10^{-61}$ and laboratory curvature noise ($1.93\times 10^{-31}\,\mathrm{m}^{-2}$) sits eight orders of magnitude below Earth's surface curvature ($1.7\times 10^{-23}\,\mathrm{m}^{-2}$).
+
+\begin{table}[t]
+  \centering
+  \caption{4D discrete causal-set continuum-limit error budget from direct Poisson sprinkling Monte Carlo (including $1.649\times$ overlap correlation). Reference curvatures: Earth surface $R_\oplus \approx 1.7\times 10^{-23}\,\mathrm{m}^{-2}$; Hubble scale $H_0^2/c^2 = 5.31\times 10^{-53}\,\mathrm{m}^{-2}$.}
+  \label{tab:malament}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Nonlocality scale $\ell_k$ & Cell events $N_{\mathrm{cell}}$ & Malament $\delta V/V$ & Lab noise ($1\,\mathrm{cm}^3\cdot 1\,\mathrm{s}$) & Hubble-avg noise \\
+    \midrule
+    Bare Planck $\ell_k = \ell_P$ & $1$ & $100\%$ & $3.42\times 10^{60}\,\mathrm{m}^{-2}$ & $3.14\times 10^{9}\,\mathrm{m}^{-2}$ \\
+    Pad\'e CKN ($22.60\,\mu\mathrm{m}$) & $3.83\times 10^{120}$ & $5.11\times 10^{-61}$ & $1.25\times 10^{-30}\,\mathrm{m}^{-2}$ & $1.15\times 10^{-81}\,\mathrm{m}^{-2}$ \\
+    \textbf{ASS\_L5 CKN ($42.12\,\mu\mathrm{m}$)} & $\mathbf{4.61\times 10^{121}}$ & $\mathbf{1.47\times 10^{-61}}$ & $\mathbf{1.93\times 10^{-31}\,\mathrm{m}^{-2}}$ & $\mathbf{1.78\times 10^{-82}\,\mathrm{m}^{-2}}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Endogenous Discrete-Jump CQ Decoherence and Non-Perturbative Trade-Off}
+\label{sec:p2}
+
+\subsection{Elimination of Three Alternative Causal-Set Decoherence Channels}
+
+Evaluating candidate causal-set decoherence rates across four benchmark systems---a proton, a $25\,\mathrm{kDa}$ Fein macromolecule \cite{Fein2019}, a $100\,\mathrm{nm}$ silica nanosphere, and a $1\,\mu\mathrm{m}$ BMV diamond microsphere---eliminates three natural alternatives across 160 orders of magnitude (\texttt{p2\_cq\_jump\_derivation.py}):
+\begin{enumerate}
+  \item \emph{Raw 4-volume birth rate $\lambda = \rho_0 c\sqrt{-g}$:} Violates the equivalence principle and destroys proton coherence at $1.90\times 10^{26}\,\mathrm{s}^{-1}$ (ruled out by $>26$ orders).
+  \item \emph{Purely passive Malament metric noise ($\delta g = 1.47\times 10^{-61}$):} Yields a BMV decoherence rate of only $4.76\times 10^{-61}\,\mathrm{s}^{-1}$ (61 orders too weak), proving mathematically that passive spacetime granularity alone cannot collapse mesoscopic superpositions.
+  \item \emph{Local Gibbons--Solodukhin causal-diamond curvature distortion:} Kills the proton at Planck density ($6.60\times 10^{22}\,\mathrm{s}^{-1}$) or fails BMV by 64 orders at mesoscopic density ($3.60\times 10^{-64}\,\mathrm{s}^{-1}$).
+\end{enumerate}
+By contrast, the active discrete-jump CQ master equation produces proton rate $1.15\times 10^{-35}\,\mathrm{s}^{-1}$, Fein macromolecule $4.98\times 10^{-22}\,\mathrm{s}^{-1}$, $100\,\mathrm{nm}$ sphere $3.73\times 10^{-10}\,\mathrm{s}^{-1}$, and BMV diamond $\mathbf{2.36\text{--}2.42\,\mathrm{s}^{-1}}$ ($\tau_{\mathrm{dec}} \le 0.4139\,\mathrm{s}$), uniquely reproducing the sharp micro-to-macro coherence cliff.
+
+\subsection{Exact Non-Perturbative Exponential Jump Trade-Off Theorem}
+
+Rather than importing a continuous Gaussian weak-measurement model externally, Axiom~A2 and Axiom~A3 motivate discrete Poisson transitions in the classical causal-set configuration weighted by the Benincasa--Dowker / Einstein--Hilbert action. Representing an elementary symmetric forward/backward gravitational jump by exponential Kraus operators $\hat{L}_\pm = \sqrt{\gamma_0}\exp[\pm(\alpha + i\Delta/\hbar)\hat{M}]$ on mass-distribution branches separated by $\Delta M$, exact trace-preserving evolution of the off-diagonal coherence $\rho_{12}(t) = \rho_{12}(0)e^{(i\omega_{\mathrm{eff}} - \Gamma_{\mathrm{jump}})t}$ yields (setting $u = \alpha\Delta M$ and $v = (\Delta/\hbar)\Delta M$):
+\begin{align}
+  \omega_{\mathrm{eff}} &= 2\gamma_0 \sinh(u)\sin(v) \;\xrightarrow{4\gamma_0\alpha\Delta = g}\; \frac{g}{2\hbar}\Delta M^2, \\
+  \Gamma_{\mathrm{jump}} &= 4\gamma_0 \cosh(u)\left[\sinh^2\!\left(\frac{u}{2}\right) + \sin^2\!\left(\frac{v}{2}\right)\right].
+\end{align}
+
+\begin{theorem}[Non-Perturbative Discrete-Jump Trade-Off Inequality]
+\label{thm:p2_tradeoff}
+For every $\gamma_0 > 0$, $u \in \mathbb{R}\setminus\{0\}$, and $v \in (0,\pi)$,
+\begin{equation}
+  \frac{\Gamma_{\mathrm{jump}}}{\omega_{\mathrm{eff}}}
+  = \frac{\cosh(u)}{\cosh(u/2)\cos(v/2)}\cdot\frac{\sinh^2(u/2) + \sin^2(v/2)}{2\sinh(u/2)\sin(v/2)} \;\ge\; 1.
+  \label{eq:nonpert_tradeoff}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $a = \sinh(u/2) > 0$, $b = \sin(v/2) > 0$, $C_u = \cosh(u/2) > 0$, and $C_v = \cos(v/2) > 0$, satisfying $C_u^2 = 1 + a^2$ and $C_v^2 + b^2 = 1$. Using $\cosh(u) = 1 + 2a^2$, we have $(1+2a^2)^2 - C_u^2 = 3a^2 + 4a^4 \ge 0$, so $1+2a^2 \ge C_u \ge C_u C_v$. Multiplying by the AM--GM bound $a^2 + b^2 \ge 2ab$ gives $4\gamma_0(1+2a^2)(a^2+b^2) \ge 8\gamma_0 a b C_u C_v$, i.e., $\Gamma_{\mathrm{jump}} \ge \omega_{\mathrm{eff}}$.
+\end{proof}
+
+Theorem~\ref{thm:p2_tradeoff} permanently closes the loophole that finite, non-Gaussian discrete Poisson jumps could ever circumvent the continuous CQ trade-off bound. In our universe, the BMV single-jump amplitude is $x_{\mathrm{jump}} = 5.76\times 10^{-7}$ at the mesoscopic cell rate $c/\ell_k = 7.12\times 10^{12}\,\mathrm{Hz}$ ($3.57\times 10^{-22}$ at $c/\ell_P$), placing laboratory physics squarely on the universal weak-jump ridge parameterized by the jump asymmetry $\eta = \alpha\hbar/(2\Delta)$:
+\begin{equation}
+  \Gamma_{\mathrm{total}}(\eta) = \left(\eta + \frac{1}{4\eta}\right)\frac{E_{G,\mathrm{ASS5}}}{\hbar} \ge \frac{E_{G,\mathrm{ASS5}}}{\hbar},
+  \qquad S_a = \frac{\hbar G}{2\eta R_{\mathrm{test}}^3},
+  \qquad P_{\mathrm{per\,kg}}^{\mathrm{ASS5}} = \left(\eta + \frac{1}{4\eta}\right)\frac{\hbar G}{\ell_k^3}I_{\mathrm{heat}}^{\mathrm{ASS5}}.
+  \label{eq:ridge}
+\end{equation}
+Furthermore, minimizing the sum of record-decoherence $\propto (4\pi G/k^2)^2/S_\Phi(k)$ and feedback phase diffusion $\propto S_\Phi(k)/\hbar^2$ mode by mode via AM--GM locks the minimum decoherence kernel uniquely to the $1/k^2$ Di\'osi--Newton form, saturated by the Einstein--Hilbert/BD action fluctuation spectrum $S_\Phi(k) = 4\pi\hbar G/(2\eta k^2)$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p2_cq_jump_verdict.png}
+  \caption{Four-panel numerical verdict for P2 (\texttt{p2\_cq\_jump\_derivation.py}): (a)~160-order elimination of passive/curvature causal-set decoherence channels across four mass scales; (b)~Exact non-perturbative ratio $\Gamma_{\mathrm{jump}}/\omega_{\mathrm{eff}} \ge 1$ across finite jump amplitudes $s=\sqrt{u^2+v^2}$; (c)~Exact $4\times 4$ BMV density-matrix Peres--Horodecki negativity showing $\mathcal{N}(t)\equiv 0$ for discrete-jump CQ gravity vs.\ $\mathcal{N}=0.1651$ for quantum gravity; (d)~Exact continuous-time Gillespie jump Monte Carlo ($20{,}000$ trajectories) matching the analytic off-diagonal decay within $1.18\sigma$ (Re) and $0.02\sigma$ (Im).}
+  \label{fig:p2}
+\end{figure}
+
+We performed two independent numerical verifications (Fig.~\ref{fig:p2}):
+\begin{itemize}
+  \item \emph{Exact $4\times 4$ BMV two-qubit PPT audit:} Standard quantum gravity generates a four-branch phase $\Delta\phi = 0.6730\,\mathrm{rad}$ (closest-branch $0.791\,\mathrm{rad}$) and entanglement negativity $\mathcal{N} = 0.1651$ at $t = 2.5\,\mathrm{s}$. By contrast, the discrete-jump CQ master equation yields strictly vanishing Peres--Horodecki negativity $\mathcal{N}(t) \equiv 0.000000$ across the entire interval $t \in [0.01, 2.5]\,\mathrm{s}$ and $\eta \in [10^{-4}, 10^4]$—even at $t=0.01\,\mathrm{s}$ where single-sphere visibility remains $97.67\%$.
+  \item \emph{Event-driven continuous-time Gillespie trajectories:} Simulating $20{,}000$ exact Poisson jump realizations (with Newton-solved waiting times and zero $\Delta t$ discretization bias) reproduces the analytic end-state $\rho_{12}(2.0)$ to $1.18\sigma$ in real part and $0.02\sigma$ in imaginary part (phase $+1.0076\,\mathrm{rad}$ vs.\ $+1.0000\,\mathrm{rad}$).
+\end{itemize}
+
+\subsection{Rideout--Sorkin Sequential Growth Audit and Three-Way Selection of $\eta = 1/2$}
+\label{sec:p2_rsg}
+
+To test whether the minimal-decoherence ratio $\eta = 1/2$ can emerge directly from combinatorial causal-set growth, we implemented and audited exact Rideout--Sorkin Classical Sequential Growth (CSG) \cite{Rideout1999} with transition probabilities $P(\mathcal{C}_n\to\mathcal{C}_{n+1}) = \lambda(\varpi, m)/\lambda(n,0)$ (\texttt{p2\_cabinet2\_rsg\_eta\_audit.py}, Fig.~\ref{fig:p2_rsg}):
+\begin{enumerate}
+  \item \emph{CSG axioms verified \& Real-Weighting No-Go:} Generic non-percolation CSG couplings verify Discrete General Covariance to $0.00\times 10^0$ and Bell Causality to $1.11\times 10^{-16}$. However, purely real positive CSG weights $t_k(\hat{M}) > 0$ yield $\Delta \equiv 0$ ($\eta = \infty$), producing pure decoherence with strictly zero Newtonian gravitational phase shift ($\omega_{\mathrm{eff}} \equiv 0$). Moreover, simulating transitive percolation ensembles ($t_k = t^k$, $N=64$, $60$ realizations per $p$) against a calibrated 4D Minkowski causal-diamond benchmark ($N=120$: ordering fraction $f_{\mathrm{ord}}=0.10138$ vs.\ exact $1/10$, Myrheim--Meyer dimension $d_{\mathrm{MM}} = 3.98\pm 0.03$) shows that constant-$p$ percolation varies monotonically from $d_{\mathrm{MM}} = 5.33$ ($p=0.02$) down to $d_{\mathrm{MM}} = 1.08$ ($p=0.50$, with $93\%$ cosmic ``post'' bottlenecks) rather than locking $d_{\mathrm{MM}} = 4$.
+  \item \emph{Complex causal-set action angle $\theta$ and three-way selection of $\eta = 1/2$:} Complexifying the elementary growth step as $\hat{L}_\pm = \sqrt{\gamma_0}\exp[\pm s e^{i\theta}\hat{M}]$ ($u = s\cos\theta$, $v = s\sin\theta$, $\theta\in(0,\pi/2)$) yields the exact trigonometric map (verified to $2.60\times 10^{-10}$ across 200 angles):
+  \begin{equation}
+    \eta(\theta) = \frac{1}{2}\cot\theta, \qquad
+    \frac{\Gamma_{\mathrm{CQ}}}{\omega_{\mathrm{grav}}}\Big|_{\text{weak}} = \eta + \frac{1}{4\eta} = \frac{1}{\sin(2\theta)} \ge 1.
+    \label{eq:theta_sin2}
+  \end{equation}
+  Thus $\eta = 1/2$ is uniquely selected by three mathematically equivalent criteria: (i)~$\theta = \pi/4$ \emph{Wick self-dual complex causal-set action} ($\mathrm{Re}\,S_{\mathbb{C}} = \mathrm{Im}\,S_{\mathbb{C}}$); (ii)~exact \emph{measurement--disturbance equipartition} ($\Gamma_{\mathrm{meas}} = \Gamma_{\mathrm{dist}}$); and (iii)~\emph{minimum total CQ entropy production / minimum spontaneous heating} at fixed Newton's constant $G$.
+  \item \emph{Non-perturbative finite-step asymptotics and experimental corridor:} Minimizing Eq.~\eqref{eq:nonpert_tradeoff} numerically across $s\in[10^{-3}, 1.8]$ uncovers the exact finite-step laws $R_{\min}(s) = 1 + \frac{1}{4}s^2 + \mathcal{O}(s^4)$ (fitted $0.25000$) and $\theta_{\mathrm{opt}}(s) = \frac{\pi}{4} + \frac{1}{12}s^2 + \mathcal{O}(s^4)$ (fitted $+0.08330$). For laboratory BMV jumps ($s = 8.15\times 10^{-7}$), the shift is $+5.53\times 10^{-14}\,\mathrm{rad}$, locking $\eta_{\mathrm{opt}} = 0.500000000000$. On the $\theta$ axis, Majorana heating forbids $\theta < 4.81\times 10^{-15}\,\mathrm{rad}$, LISA Pathfinder forbids $\frac{\pi}{2}-\theta < 1.05\times 10^{-10}\,\mathrm{rad}$, and any deviation from $\theta = 45^\circ$ only shortens the BMV decoherence time via $\tau_{\mathrm{dec}}(\theta) = 0.4139\sin(2\theta)\,\mathrm{s}$.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p2_cabinet2_rsg_eta_verdict.png}
+  \caption{Rideout--Sorkin CSG and complex-action angle audit (\texttt{p2\_cabinet2\_rsg\_eta\_audit.py}): (a)~Myrheim--Meyer dimension $d_{\mathrm{MM}}(p)$ and post-bottleneck fraction of transitive percolation vs.\ 4D Minkowski sprinkling ($d_{\mathrm{MM}}=3.98\pm 0.03$); (b)~Exact entropy-production law $\Gamma_{\mathrm{CQ}}/\omega_{\mathrm{grav}}=1/\sin(2\theta)$ and BMV decoherence time $\tau_{\mathrm{dec}}(\theta)=0.4139\sin(2\theta)\,\mathrm{s}$ locked at $\theta=45^\circ\Leftrightarrow\eta=0.5$; (c)~Finite-step optimal asymmetry $\eta_{\mathrm{opt}}(s)$ and lifted bound $R_{\min}(s)\approx 1+\frac{1}{4}s^2$; (d)~24-decade experimental survival valley bounded by LISA Pathfinder and Majorana heating.}
+  \label{fig:p2_rsg}
+\end{figure}
+
+\section{Six-Wall Experimental Audit and Zero-Escape Falsification Locks}
+\label{sec:walls}
+
+Table~\ref{tab:sixwalls} confronts the zero-parameter ASS\_L5 causal-set model ($\ell_k = 42.12\,\mu\mathrm{m}$) and its 6th-order Pad\'e counterpart ($\lambda_{\mathrm{CKN}} = 22.60\,\mu\mathrm{m}$) against six independent experimental walls (\texttt{operator6\_first\_principles.py}, \texttt{audit\_v1\_redteam.py}, \texttt{route34\_parameter\_map.py}).
+
+\begin{table}[t]
+  \centering
+  \caption{Six-wall experimental compatibility audit of the zero-parameter ASS\_L5 ($\ell_k = 42.12\,\mu\mathrm{m}$) and Pad\'e 6th-order ($\lambda_{\mathrm{eff}} = 22.60\,\mu\mathrm{m}$) models.}
+  \label{tab:sixwalls}
+  \small
+  \begin{tabular}{p{3.4cm}p{4.1cm}p{5.5cm}c}
+    \toprule
+    Experimental Wall & Published Constraint & Zero-Parameter Prediction (ASS\_L5 / Pad\'e) & Verdict \\
+    \midrule
+    1. E\"ot-Wash 2020 \cite{Lee2020EotWash} & $d=52\,\mu\mathrm{m}$ parallel plates ($50/100\,\mu\mathrm{m}$; limits $45.93 / 27.75\,\mu\mathrm{m}$) & ASS\_L5: $\mathbf{0.796\times}$ limit (sharp $0.724\times$); Pad\'e: $\mathbf{0.517\times}$ & Pass \\
+    2. Majorana / XENONnT \cite{Arnquist2022} & White-noise heating $P \le 1.55\times 10^{-17}\,\mathrm{W/kg}$ & ASS\_L5: $1.492\times 10^{-31}\,\mathrm{W/kg}$ ($1.04\times 10^{14}\times$ margin); Pad\'e: $1.524\times 10^{-31}\,\mathrm{W/kg}$ & Pass \\
+    3. 13.8~Gyr Thermal History & No EW / BBN / CMB distortion & $\ell_k(t)\propto t^{1/2} \Rightarrow \Delta E/(k_B T) \sim 5\times 10^{-19}\text{--}3\times 10^{-18}$ & Pass \\
+    4. Neutron Star Cooling & $1.4\,M_\odot$ binding \& heating & Binding shift $\sim 10^{-18}$; total heating $0.415\text{--}0.424\,\mathrm{W}$ ($\Delta T \approx 0.25\,\mathrm{K}$) & Pass \\
+    5. MICROSCOPE WEP \cite{Touboul2022} & $|\eta_{\mathrm{EP}}| < 1.5\times 10^{-15}$ & Static $\eta_{\mathrm{EP}}\equiv 0$; stochastic Ti/Pt $|\eta_{\mathrm{EP}}| = 2.80\times 10^{-24}$ ($\eta=0.5$) & Pass \\
+    6. LISA Pathfinder \cite{Armano2018} & $\sqrt{S_a} = 1.7\times 10^{-15}\,\mathrm{m\,s^{-2}/\sqrt{Hz}}$ & Strict lower floor $\eta \ge 5.26\times 10^{-11}$ ($\sim 10^{10}$ margin at $\eta=0.5$) & Pass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Crucially, because all fallback patches (such as ad-hoc colored-noise cutoffs) are permanently discarded, the framework is locked into two parameter-free, zero-escape falsification tests:
+\begin{enumerate}
+  \item \textbf{Lock 1 (Short-Range Parallel-Plate Softening, 2026--2028):} At $\ell_k = 42.12\,\mu\mathrm{m}$, the short-range gravitational force deficit crosses the E\"ot-Wash 2020 torque sensitivity threshold by $\mathbf{1.11\times}$ at $d=40\,\mu\mathrm{m}$, $\mathbf{1.47\times}$ at $30\,\mu\mathrm{m}$, and $\mathbf{1.97\times}$ at $20\,\mu\mathrm{m}$ (Pad\'e: $1.15\times$ at $30\,\mu\mathrm{m}$, $1.63\times$ at $20\,\mu\mathrm{m}$)—with strictly \emph{softening} sign, opposite to large-extra-dimension enhancement. Observing pure $1/r^2$ gravity down to $20\text{--}30\,\mu\mathrm{m}$ permanently falsifies the CKN causal-set scale.
+  \item \textbf{Lock 2 (BMV Gravitational Entanglement, 2028--2035):} By Theorem~\ref{thm:p2_tradeoff} and Eq.~\eqref{eq:ridge}, for every $\eta > 0$ and arbitrary finite jump step, $1\,\mu\mathrm{m}$ diamond spheres face an absolute decoherence ceiling $\tau_{\mathrm{dec}} \le \mathbf{0.4139\,\mathrm{s}}$ ($2.5\,\mathrm{s}$ visibility $\le 0.24\%$) and strictly zero entanglement $\mathcal{N}(t) \equiv 0$. Detecting clean gravitationally induced entanglement or coherence exceeding $0.5\,\mathrm{s}$ permanently falsifies Axiom~A3.
+\end{enumerate}
+
+\section{Lean 4 Formal Verification and Honest Open Boundaries}
+\label{sec:lean}
+
+To eliminate hidden algebraic slips, we formalized Axioms~A1--A3, the exact integer moment equations of $c^{(4)}$ and $c^{(5)}$, Theorem~\ref{thm:uv_nogo}, propagator positivity/softening, Theorem~\ref{thm:p2_tradeoff}, Eq.~\eqref{eq:ridge}, the mode-by-mode AM--GM kernel lock, and constructive non-vacuousness models (\texttt{finChainGrow} and the exact rational quotient field \texttt{ExactRat}) in zero-dependency Lean~4.36.0 (\texttt{lean4\_formal/}). Executing \texttt{lake build} compiles all 18 jobs cleanly with zero warnings, zero \texttt{sorry}s, and zero custom axioms as verified by \texttt{\#print axioms}.
+
+Two theoretical questions remain explicitly open and are tracked honestly rather than hidden:
+\begin{enumerate}
+  \item While Sec.~\ref{sec:p2_rsg} proves that $\eta = 1/2$ is uniquely selected by Wick self-duality ($\theta=\pi/4$), measurement--disturbance equipartition, and minimum total CQ entropy production (and Lock~2 holds for all $\eta > 0$), deriving $\theta = \pi/4$ dynamically from a full quantum sequential growth (QSG) decoherence functional rather than invoking a self-duality/entropic principle remains open.
+  \item Extending the weak-field Newtonian/ADM discrete-jump CQ master equation to fully covariant nonlinear strong-field causal sets remains an open frontier shared across postquantum gravity \cite{Oppenheim2023PRX}.
+\end{enumerate}
+
+\section*{Acknowledgments and Code Availability}
+The author acknowledges AI-assisted symbolic verification, Python numerical scripting, and Lean~4 proof engineering; every equation, Monte Carlo simulation, and formal proof was independently executed and machine-checked locally with deterministic seeds. All source code, figures, and Lean~4 formalizations are openly archived in the companion Zenodo release (\texttt{run\_all\_v1\_checks.py} reproduces all results and compiles the Lean~4 library in a single command).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
