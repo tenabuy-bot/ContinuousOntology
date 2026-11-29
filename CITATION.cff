@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, or accompanying manuscripts, please cite this archive as below."
 type: software
-title: "Continuous Ontology Causal-Growth Framework (v1.8): Causal-Set Classical-Quantum Gravity, Inflationary CQ B-Modes, Full 2-Loop Pati-Salam Thresholds, Non-Local Johnston Full-Spectrum CAMB, and Lean 4 Formalization"
-version: 1.8.0
+title: "Continuous Ontology Causal-Growth Framework (v1.9): 4D Random Overlap Chiral Zero Modes, Non-Perturbative Strong-Field CQ Black Holes, Full-Boltzmann Cosmology, and Lean 4 Formalization"
+version: 1.9.0
 date-released: 2026-11-29
 authors:
   - family-names: "Xiong"
@@ -19,15 +19,14 @@ keywords:
   - Inflationary B-modes
   - Dynamical dark energy
   - Horndeski Kinetic Gravity Braiding
-  - Vainshtein screening
   - Johnston retarded propagator
+  - Black hole evaporation
   - DESI DR2
   - Planck PR4 lensing
   - Pantheon+
   - DES-Dovekie
   - Connes spectral triple
   - Pati-Salam unification
-  - Neutron-antineutron oscillation
   - Lean 4 formalization
 abstract: >-
-  Bit-reproducible computational, cosmological, particle-physics and Lean 4.36.0 formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework (v1.8): three journal-ready LaTeX manuscripts, 22 verified Python scripts, 21 figures, official public datasets, and an 8-module 122-theorem zero-sorry Lean 4 formalization. New in v1.8: the inflationary CQ B-mode audit (P6), the full 2-loop CCvS Pati–Salam threshold plus neutron–antineutron/K_L → μe audit (P7), and the non-local Johnston (NL-1/NL-3) injection into CAMB 2.0.5 full spectra (P8).
+  Bit-reproducible computational, cosmological, particle-physics and Lean 4.36.0 formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework (v1.9): three journal-ready LaTeX manuscripts, 24 verified Python scripts, 23 figures, official public datasets, and an 8-module 122-theorem zero-sorry Lean 4 formalization. New in v1.9: the full 4D random Poisson Delaunay/Voronoi non-Abelian SU(2) overlap instanton audit (P9) and the non-perturbative Misner-Sharp strong-field black-hole / CPTP CQ evaporation audit (P10).

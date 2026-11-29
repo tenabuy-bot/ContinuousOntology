@@ -4,7 +4,7 @@ All three manuscripts (`PaperA_CausalSet_CQ_Gravity.tex`, `PaperB_OpenBubble_Dar
 
 ## Option 1: Compile in Overleaf (30 seconds, zero setup)
 
-Upload `ContinuousOntology_v1.8_Zenodo.zip` into a new Overleaf project (or a flat bundle of the `.tex` files, `references.bib` and the figures each manuscript cites), then:
+Upload `ContinuousOntology_v1.9_Zenodo.zip` into a new Overleaf project (or a flat bundle of the `.tex` files, `references.bib` and the figures each manuscript cites), then:
 
 - Select `PaperA_CausalSet_CQ_Gravity.tex` → **Recompile** → download `PaperA.pdf`.
 - Select `PaperB_OpenBubble_DarkEnergy.tex` → **Recompile** → download `PaperB.pdf`.
