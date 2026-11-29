@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-《连续本体因果生长框架 · 零水分纲领 v1.7（P1–P5 + 四大二类柜深挖 + 四大终极 Boss 攻关 + Lean 4 + 三部曲全线闭环）》一键真机复现验收脚本
+《连续本体因果生长框架 · 零水分纲领 v1.8（P1–P8 + 四大二类柜深挖 + 四大终极 Boss + Lean 4 + 三部曲终极闭环）》一键真机复现验收脚本
 （执行防糊弄卡尺 1：真机编译/运行通止规）
 """
 
@@ -10,31 +10,34 @@ import sys
 import time
 
 CHECKS = [
-    ("route34_parameter_map.py",                 "route34_survival_map.png",           "四面实验围墙与 BMV 零逃生口基线"),
-    ("bridge1_gap_analysis.py",                  "bridge1_gap_analysis.png",           "旧版四桥排雷档案（历史对照）"),
-    ("operator6_first_principles.py",            "operator6_ckn_verdict.png",          "v1.1 核心升级：6 阶算子 + 零凑数 CKN 22.60 um 六墙实算"),
-    ("p1_bd_operator_derivation.py",             "p1_bd_operator_verdict.png",         "P1 专项：4D BD/ASS 算子 No-Go 定理、5层无鬼同构与泊松涨落蒙特卡洛"),
-    ("p2_cq_jump_derivation.py",                 "p2_cq_jump_verdict.png",             "P2 专项：内生离散跳跃 CQ 退相干核、非微扰权衡、BMV 全程零纠缠与 Gillespie 蒙特卡洛"),
-    ("p2_cabinet2_rsg_eta_audit.py",             "p2_cabinet2_rsg_eta_verdict.png",    "P2 深挖：Rideout-Sorkin CSG 实权零引力 No-Go、传递渗流维数与 η=0.5 三等价原理"),
-    ("boss1_lefschetz_thimble_eta_audit.py",     "boss1_lefschetz_thimble_verdict.png","Boss #1：Picard-Lefschetz 45° 最速下降环零参数推导 η=0.5、LOCC 零纠缠与 KR 熵压制"),
-    ("reef2_cosmology_desi_cmb.py",              "reef2_cosmology_fit.png",            "Planck 2018 完整协方差 + DESI DR2 13 点背景拟合"),
-    ("fsigma8_s8_perturbation.py",               "fsigma8_s8_check.png",               "线性结构增长率 f*sigma8(z) 与 S8 微扰防弹检验"),
-    ("p4_dark_energy_micro_audit.py",            "p4_dark_energy_verdict.png",         "P4 专项：6 大微观暗能量机制排雷、24 维观测裁决与 GSL 定理"),
-    ("p4_cabinet2_micro_deepdive.py",            "p4_cabinet2_micro_verdict.png",      "P4 深挖 #1：Bianchi 纠偏、KYY/BS Horndeski KGB 无鬼重构、物质迹禁令与 Sorkin 随机 Λ"),
-    ("p4_cabinet2_trace_action_audit.py",        "p4_cabinet2_trace_action_verdict.png","P4 深挖 #2：视界体迹等分零参数导出 γ=1/6、四大迹作用量排雷与 Vainshtein 屏蔽"),
-    ("boss2_johnston_trace_nonlocal_audit.py",   "boss2_johnston_trace_verdict.png",   "Boss #2：纯前向 Johnston 推迟传播子 K_R[T^(m)] 24 维实算、快弛豫下界 m_H>=6H 与太阳系安全"),
-    ("p3_full_cmb_sn_mcmc.py",                   "p3_full_cmb_sn_verdict.png",         "P3 专项：CAMB 2.0.5 完整全谱 CMB + Pantheon+/DES-Dovekie + emcee MCMC"),
-    ("p5_sm_gauge_chiral_audit.py",              "p5_sm_gauge_chiral_verdict.png",     "P5 专项：3+1D 规范群、Overlap 手性费米子、Connes 32×32 与八元数扫雷"),
-    ("p5_cabinet2_sigma_rge_audit.py",           "p5_cabinet2_sigma_verdict.png",      "P5 深挖：Connes 实单态 σ 2-loop RGE 真空稳定与 CCvS Pati-Salam 精确统一"),
-    ("boss3_32d_minimality_ng_audit.py",         "boss3_32d_minimality_ng_verdict.png","Boss #3：KO-6 32 维代数极小性 + Machacek-Vaughn 2-loop 跨代扫描 (N_g=1..9) + LHC 红线"),
-    ("boss4_bh_strongfield_random_overlap_audit.py", "boss4_bh_random_overlap_verdict.png", "Boss #4：强场黑洞 ASS5 视界软化/PBH 残余 + 随机泊松 Delaunay 环面 Overlap 手性零模"),
-    ("audit_v1_redteam.py",                      None,                                 "敌对审稿核查：MICROSCOPE 10^-15 WEP 与零拟合 γ 压力测试"),
+    ("route34_parameter_map.py",                     "route34_survival_map.png",           "四面实验围墙与 BMV 零逃生口基线"),
+    ("bridge1_gap_analysis.py",                      "bridge1_gap_analysis.png",           "旧版四桥排雷档案（历史对照）"),
+    ("operator6_first_principles.py",                "operator6_ckn_verdict.png",          "v1.1 核心升级：6 阶算子 + 零凑数 CKN 22.60 um 六墙实算"),
+    ("p1_bd_operator_derivation.py",                 "p1_bd_operator_verdict.png",         "P1 专项：4D BD/ASS 算子 No-Go 定理、5层无鬼同构与泊松涨落蒙特卡洛"),
+    ("p2_cq_jump_derivation.py",                     "p2_cq_jump_verdict.png",             "P2 专项：内生离散跳跃 CQ 退相干核、非微扰权衡、BMV 全程零纠缠与 Gillespie 蒙特卡洛"),
+    ("p2_cabinet2_rsg_eta_audit.py",                 "p2_cabinet2_rsg_eta_verdict.png",    "P2 深挖：Rideout-Sorkin CSG 实权零引力 No-Go、传递渗流维数与 η=0.5 三等价原理"),
+    ("boss1_lefschetz_thimble_eta_audit.py",         "boss1_lefschetz_thimble_verdict.png","Boss #1：Picard-Lefschetz 45° 最速下降环零参数推导 η=0.5、LOCC 零纠缠与 KR 熵压制"),
+    ("p6_inflation_cq_bmode_audit.py",               "p6_inflation_cq_bmode_verdict.png",  "P6 专项：暴胀期经典-量子 CQ 原初引力波 B 模、4,000 轨迹 SDE 与三分支第四裁决锁"),
+    ("reef2_cosmology_desi_cmb.py",                  "reef2_cosmology_fit.png",            "Planck 2018 完整协方差 + DESI DR2 13 点背景拟合"),
+    ("fsigma8_s8_perturbation.py",                   "fsigma8_s8_check.png",               "线性结构增长率 f*sigma8(z) 与 S8 微扰防弹检验"),
+    ("p4_dark_energy_micro_audit.py",                "p4_dark_energy_verdict.png",         "P4 专项：6 大微观暗能量机制排雷、24 维观测裁决与 GSL 定理"),
+    ("p4_cabinet2_micro_deepdive.py",                "p4_cabinet2_micro_verdict.png",      "P4 深挖 #1：Bianchi 纠偏、KYY/BS Horndeski KGB 无鬼重构、物质迹禁令与 Sorkin 随机 Λ"),
+    ("p4_cabinet2_trace_action_audit.py",            "p4_cabinet2_trace_action_verdict.png","P4 深挖 #2：视界体迹等分零参数导出 γ=1/6、四大迹作用量排雷与 Vainshtein 屏蔽"),
+    ("boss2_johnston_trace_nonlocal_audit.py",       "boss2_johnston_trace_verdict.png",   "Boss #2：纯前向 Johnston 推迟传播子 K_R[T^(m)] 24 维实算、快弛豫下界 m_H>=6H 与太阳系安全"),
+    ("p3_full_cmb_sn_mcmc.py",                       "p3_full_cmb_sn_verdict.png",         "P3 专项：CAMB 2.0.5 完整全谱 CMB + Pantheon+/DES-Dovekie + emcee MCMC"),
+    ("p8_nonlocal_johnston_camb_fullspec_audit.py",  "p8_nonlocal_johnston_camb_verdict.png","P8 专项：纯前向非局域 Johnston (NL-1/NL-3) 接入 CAMB 2.0.5 双全谱竞技场"),
+    ("p5_sm_gauge_chiral_audit.py",                  "p5_sm_gauge_chiral_verdict.png",     "P5 专项：3+1D 规范群、Overlap 手性费米子、Connes 32×32 与八元数扫雷"),
+    ("p5_cabinet2_sigma_rge_audit.py",               "p5_cabinet2_sigma_verdict.png",      "P5 深挖：Connes 实单态 σ 2-loop RGE 真空稳定与 CCvS Pati-Salam 精确统一"),
+    ("boss3_32d_minimality_ng_audit.py",             "boss3_32d_minimality_ng_verdict.png","Boss #3：KO-6 32 维代数极小性 + Machacek-Vaughn 2-loop 跨代扫描 (N_g=1..9) + LHC 红线"),
+    ("boss4_bh_strongfield_random_overlap_audit.py", "boss4_bh_random_overlap_verdict.png","Boss #4：强场黑洞 ASS5 视界软化/PBH 残余 + 随机泊松 Delaunay 环面 Overlap 手性零模"),
+    ("p7_patisalam_2loop_nnbar_audit.py",            "p7_patisalam_2loop_nnbar_verdict.png","P7 专项：全 2-Loop CCvS Pati-Salam 阈值统一 + DUNE/ESS 中子-反中子振荡与 K_L->μe"),
+    ("audit_v1_redteam.py",                          None,                                 "敌对审稿核查：MICROSCOPE 10^-15 WEP 与零拟合 γ 压力测试"),
 ]
 
 def main():
-    print("=" * 88)
-    print("《连续本体因果生长框架 · 零水分纲领 v1.7》 全套 20 项（19 Python + Lean 4）一键真机验收开始")
-    print("=" * 88)
+    print("=" * 90)
+    print("《连续本体因果生长框架 · 零水分纲领 v1.8》 全套 23 项（22 Python + Lean 4）一键真机验收开始")
+    print("=" * 90)
     t_all = time.time()
     all_ok = True
     for script, img, desc in CHECKS:
@@ -51,7 +54,7 @@ def main():
             print(f"  ❌ FAIL (rc={res.returncode}, img_ok={img_ok})")
             print(res.stderr[-800:])
 
-    # 第 20 项：Lean 4.36.0 零 sorry 形式化工程真机编译验收 (22 条 #print axioms)
+    # 第 23 项：Lean 4.36.0 零 sorry 形式化工程真机编译验收 (22 条 #print axioms)
     base_dir = os.path.dirname(os.path.abspath(__file__))
     lean_dir = os.path.join(base_dir, "lean4_formal")
     if not os.path.isdir(lean_dir):
@@ -72,9 +75,9 @@ def main():
             print(f"  ❌ FAIL (rc={res_l.returncode})")
             print((res_l.stdout + "\n" + res_l.stderr)[-800:])
 
-    print("\n" + "=" * 88)
+    print("\n" + "=" * 90)
     if all_ok:
-        print(f"🎉 全部 19 项 Python 实算脚本、18 张图表与 Lean 4 形式化证明库验收通过！总耗时 {time.time()-t_all:.1f}s")
+        print(f"🎉 全部 22 项 Python 实算脚本、21 张图表与 Lean 4 形式化证明库验收通过！总耗时 {time.time()-t_all:.1f}s")
     else:
         print("⚠️ 存在未通过项，请立即排查，禁止签发！")
         sys.exit(1)
