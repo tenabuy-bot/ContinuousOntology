@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, or accompanying manuscripts, please cite this archive as below."
 type: software
-title: "Continuous Ontology Causal-Growth Framework (v1.9): 4D Random Overlap Chiral Zero Modes, Non-Perturbative Strong-Field CQ Black Holes, Full-Boltzmann Cosmology, and Lean 4 Formalization"
-version: 1.9.0
+title: "Continuous Ontology Causal-Growth Framework (v2.0): Cauchy-Horizon Mass Inflation, Dynamical 4D SU(2) Overlap Monte Carlo, 256x256 Z16 Symmetry-Protected Mass Generation, and a 124-Theorem Sorry-Free Lean 4 Formalization"
+version: 2.0.0
 date-released: 2026-11-29
 authors:
   - family-names: "Xiong"
@@ -17,16 +17,16 @@ keywords:
   - Classical-quantum gravity
   - Gravitational decoherence
   - Inflationary B-modes
+  - Cauchy horizon
+  - Mass inflation
   - Dynamical dark energy
   - Horndeski Kinetic Gravity Braiding
   - Johnston retarded propagator
-  - Black hole evaporation
-  - DESI DR2
-  - Planck PR4 lensing
-  - Pantheon+
-  - DES-Dovekie
+  - Lattice gauge theory
   - Connes spectral triple
   - Pati-Salam unification
+  - Symmetry-protected topological phase
   - Lean 4 formalization
+  - Reproducible research
 abstract: >-
-  Bit-reproducible computational, cosmological, particle-physics and Lean 4.36.0 formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework (v1.9): three journal-ready LaTeX manuscripts, 24 verified Python scripts, 23 figures, official public datasets, and an 8-module 122-theorem zero-sorry Lean 4 formalization. New in v1.9: the full 4D random Poisson Delaunay/Voronoi non-Abelian SU(2) overlap instanton audit (P9) and the non-perturbative Misner-Sharp strong-field black-hole / CPTP CQ evaporation audit (P10).
+  Bit-reproducible computational, cosmological, particle-physics and Lean 4.36.0 formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework, version 2.0: three journal-ready LaTeX manuscripts, 27 verified Python scripts, 26 publication-grade figures, official public datasets, and an 8-module 124-theorem zero-sorry Lean 4 formalization with 24 kernel axiom audits. New in v2.0: the a-priori generation audit with two machine-checked theorems (P11), Cauchy-horizon mass inflation with a true 2D double-null PDE (P12), and dynamical 4D SU(2) overlap Monte Carlo together with the 256×256 ℤ₁₆ symmetry-protected mass generation (P13).
