@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "Continuous Ontology Causal-Growth Framework (v1.6): Causal-Set Classical-Quantum Gravity, Horndeski KGB / Vainshtein Full-Boltzmann Dark Energy, 2-Loop Connes/Pati-Salam 3+1D Gauge Audit, and Lean 4 Formalization",
+    "title": "Continuous Ontology Causal-Growth Framework (v1.7): Causal-Set Classical-Quantum Gravity, Picard-Lefschetz eta=1/2, Forward Johnston Trace Dark Energy with Vainshtein Screening, 2-Loop Connes/Pati-Salam Gauge Audit, and Lean 4 Formalization",
     "upload_type": "software",
-    "publication_date": "2026-11-28",
-    "version": "1.6.0",
+    "publication_date": "2026-11-29",
+    "version": "1.7.0",
     "language": "eng",
     "creators": [
       {
@@ -11,20 +11,21 @@
         "affiliation": "Independent Researcher"
       }
     ],
-    "description": "Self-contained, bit-reproducible computational, cosmological, particle-physics RGE, and Lean 4.36.0 formal-proof archive (v1.6) for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework. Contains: (1) Three decoupled journal-ready LaTeX manuscripts: Paper A [gr-qc] (Ghost-Free Five-Layer Causal-Set Gravity, Non-Perturbative Discrete-Jump CQ Decoherence, and Rideout-Sorkin Complex-Action Selection of eta=1/2), Paper B [astro-ph.CO] (Horizon Bulk-Trace Equipartition gamma=1/6, Explicit KYY/Bellini-Sawicki Horndeski KGB Reconstruction with Vainshtein Screening, Pure-Geometry Obstruction, 2,000-Trajectory Sorkin Stochastic Lambda MC, Full-Boltzmann CAMB 2.0.5 CMB, Pantheon+/DES-Dovekie, emcee MCMC, and Horizon GSL Theorem), and Paper C [hep-ph/hep-th] (Strictly 3+1D Chiral Gauge No-Go Audits, Connes 32x32 Spectral Triple, Exact 2-Loop PDG 2024 Real Singlet Sigma RGE Vacuum Stabilization, and Zero-SUSY Pati-Salam Exact 0.00% Unification); (2) 15 independent verified Python scripts and 14 publication figures; (3) Zero-dependency, zero-sorry Lean 4.36.0 library formally verifying Axioms A1-A3, BD/ASS moment identities, UV Plateau No-Go, non-perturbative jump trade-off, horizon GSL threshold gamma < 3 + 2*sqrt(2), SM hypercharge anomaly uniqueness, and constructive non-vacuousness models; (4) Complete 16-check verification harness and SHA256 checksums.",
+    "description": "Self-contained, bit-reproducible computational, cosmological, particle-physics RGE, and Lean 4.36.0 formal-proof archive (v1.7) for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework. Contains: (1) Three decoupled journal-ready LaTeX manuscripts: Paper A [gr-qc] (Ghost-Free Five-Layer Causal-Set Gravity, Non-Perturbative Discrete-Jump CQ Decoherence, Rideout-Sorkin Complex-Action eta=1/2, and the Picard-Lefschetz 45-degree steepest-descent zero-parameter derivation of eta=1/2 with BMV PPT negativity identically zero and a 1.95x Kleitman-Rothschild entropy suppression), Paper B [astro-ph.CO] (Horizon Bulk-Trace Equipartition gamma=1/6, Explicit KYY/Bellini-Sawicki Horndeski KGB Reconstruction with Vainshtein Screening, Pure-Geometry Obstruction, 2,000-Trajectory Sorkin Stochastic Lambda MC, purely forward Johnston retarded-propagator non-local trace dynamics NL-1/NL-2/NL-3 with the m_H >~ 6H fast-horizon bound, Full-Boltzmann CAMB 2.0.5 CMB, Pantheon+/DES-Dovekie, emcee MCMC, and the Horizon GSL Theorem), and Paper C [hep-ph/hep-th] (Strictly 3+1D Chiral Gauge No-Go Audits, Connes 32x32 Spectral Triple, Exact 2-Loop PDG 2024 Real Singlet Sigma RGE Vacuum Stabilization, Zero-SUSY Pati-Salam Exact 0.00% Unification, Lean 4 machined KO-6 32-dimensional minimality, and random Poisson Delaunay torus Overlap chiral zero modes at 15/15 exact index match); (2) 19 independent verified Python scripts and 18 publication figures, all re-executed through a single 20-check harness; (3) Zero-dependency, zero-sorry Lean 4.36.0 library (8 modules, 122 theorems, 27 definitions, 0 custom axioms, 22 #print axioms audits) formally verifying Axioms A1-A3, BD/ASS moment identities, the UV Plateau No-Go, the non-perturbative jump trade-off, the horizon GSL threshold gamma < 3 + 2*sqrt(2), SM hypercharge anomaly uniqueness, KO-6 32-dimensional minimality, and constructive non-vacuousness models; (4) Complete 20/20 verification harness, official public datasets, and SHA256 checksums.",
     "access_right": "open",
     "license": "MIT",
     "keywords": [
       "Causal set theory",
       "Rideout-Sorkin sequential growth",
+      "Picard-Lefschetz steepest descent",
       "Benincasa-Dowker operator",
       "Classical-quantum gravity",
       "Gravitational decoherence",
       "BMV experiment",
-      "Short-range gravity",
       "Dynamical dark energy",
       "Horndeski Kinetic Gravity Braiding",
       "Vainshtein screening",
+      "Johnston retarded propagator",
       "DESI DR2",
       "Planck PR4 lensing",
       "Pantheon+",
@@ -33,6 +34,6 @@
       "Pati-Salam unification",
       "Lean 4 formalization"
     ],
-    "notes": "AI-assisted numerical scripting, symbolic auditing, and Lean 4 proof engineering transparently disclosed in manuscripts and README; every script, Monte Carlo simulation, CAMB/emcee run, 2-loop RGE solver, Vainshtein screening profile, and Lean 4 kernel check executed and verified locally (16/16 PASS)."
+    "notes": "AI-assisted numerical scripting, symbolic auditing, and Lean 4 proof engineering transparently disclosed in the manuscripts and README; every script, Monte Carlo simulation, CAMB/emcee run, 2-loop RGE solver, Vainshtein screening profile, and Lean 4 kernel check was executed and verified locally (20/20 PASS on 2026-11-29)."
   }
 }

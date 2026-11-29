@@ -33,5 +33,7 @@ covering Axioms A1–A3 and core mathematical theorems of P1, P2, P4, and P5.
 #print axioms ContinuousOntology.P5.p5_dai_freed_z16
 #print axioms ContinuousOntology.P5.p5_ckm_cp_threshold
 #print axioms ContinuousOntology.P5.p5_qcd_af_upper_bound
+#print axioms ContinuousOntology.P5.p5_connes_32d_minimality
+#print axioms ContinuousOntology.P5.p5_dai_freed_min_n4
 #print axioms ContinuousOntology.Models.finChainGrow
 #print axioms ContinuousOntology.Models.p4_gsl_concrete_exactRat

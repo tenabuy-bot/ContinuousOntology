@@ -1,93 +1,66 @@
-====================================================================================
-《连续本体因果生长框架 · 零水分纲领 v1.4（P1–P5 全线闭环）》 全套 11 项一键真机验收开始
-====================================================================================
+========================================================================================
+《连续本体因果生长框架 · 零水分纲领 v1.7》 全套 20 项（19 Python + Lean 4）一键真机验收开始
+========================================================================================
 
 [运行] route34_parameter_map.py —— 四面实验围墙与 BMV 零逃生口基线
-  ✅ PASS (1.7s) | 图表 route34_survival_map.png (303 KB)
+  ✅ PASS (1.4s) | 图表 route34_survival_map.png (303 KB)
 
 [运行] bridge1_gap_analysis.py —— 旧版四桥排雷档案（历史对照）
   ✅ PASS (1.4s) | 图表 bridge1_gap_analysis.png (373 KB)
 
 [运行] operator6_first_principles.py —— v1.1 核心升级：6 阶算子 + 零凑数 CKN 22.60 um 六墙实算
-  ✅ PASS (2.5s) | 图表 operator6_ckn_verdict.png (289 KB)
+  ✅ PASS (2.0s) | 图表 operator6_ckn_verdict.png (289 KB)
 
 [运行] p1_bd_operator_derivation.py —— P1 专项：4D BD/ASS 算子 No-Go 定理、5层无鬼同构与泊松涨落蒙特卡洛
-  ✅ PASS (21.2s) | 图表 p1_bd_operator_verdict.png (625 KB)
+  ✅ PASS (20.6s) | 图表 p1_bd_operator_verdict.png (609 KB)
 
 [运行] p2_cq_jump_derivation.py —— P2 专项：内生离散跳跃 CQ 退相干核、非微扰权衡、BMV 全程零纠缠与 Gillespie 蒙特卡洛
-  ✅ PASS (2.9s) | 图表 p2_cq_jump_verdict.png (582 KB)
+  ✅ PASS (2.8s) | 图表 p2_cq_jump_verdict.png (542 KB)
+
+[运行] p2_cabinet2_rsg_eta_audit.py —— P2 深挖：Rideout-Sorkin CSG 实权零引力 No-Go、传递渗流维数与 η=0.5 三等价原理
+  ✅ PASS (2.6s) | 图表 p2_cabinet2_rsg_eta_verdict.png (517 KB)
+
+[运行] boss1_lefschetz_thimble_eta_audit.py —— Boss #1：Picard-Lefschetz 45° 最速下降环零参数推导 η=0.5、LOCC 零纠缠与 KR 熵压制
+  ✅ PASS (2.7s) | 图表 boss1_lefschetz_thimble_verdict.png (524 KB)
 
 [运行] reef2_cosmology_desi_cmb.py —— Planck 2018 完整协方差 + DESI DR2 13 点背景拟合
-  ✅ PASS (7.9s) | 图表 reef2_cosmology_fit.png (211 KB)
+  ✅ PASS (7.7s) | 图表 reef2_cosmology_fit.png (211 KB)
 
 [运行] fsigma8_s8_perturbation.py —— 线性结构增长率 f*sigma8(z) 与 S8 微扰防弹检验
-  ✅ PASS (12.5s) | 图表 fsigma8_s8_check.png (255 KB)
+  ✅ PASS (12.6s) | 图表 fsigma8_s8_check.png (255 KB)
 
 [运行] p4_dark_energy_micro_audit.py —— P4 专项：6 大微观暗能量机制排雷、24 维观测裁决与 GSL 定理
-  ✅ PASS (30.0s) | 图表 p4_dark_energy_verdict.png (520 KB)
+  ✅ PASS (30.1s) | 图表 p4_dark_energy_verdict.png (493 KB)
+
+[运行] p4_cabinet2_micro_deepdive.py —— P4 深挖 #1：Bianchi 纠偏、KYY/BS Horndeski KGB 无鬼重构、物质迹禁令与 Sorkin 随机 Λ
+  ✅ PASS (3.6s) | 图表 p4_cabinet2_micro_verdict.png (860 KB)
+
+[运行] p4_cabinet2_trace_action_audit.py —— P4 深挖 #2：视界体迹等分零参数导出 γ=1/6、四大迹作用量排雷与 Vainshtein 屏蔽
+  ✅ PASS (2.4s) | 图表 p4_cabinet2_trace_action_verdict.png (463 KB)
+
+[运行] boss2_johnston_trace_nonlocal_audit.py —— Boss #2：纯前向 Johnston 推迟传播子 K_R[T^(m)] 24 维实算、快弛豫下界 m_H>=6H 与太阳系安全
+  ✅ PASS (25.3s) | 图表 boss2_johnston_trace_verdict.png (564 KB)
 
 [运行] p3_full_cmb_sn_mcmc.py —— P3 专项：CAMB 2.0.5 完整全谱 CMB + Pantheon+/DES-Dovekie + emcee MCMC
-  ✅ PASS (279.7s) | 图表 p3_full_cmb_sn_verdict.png (569 KB)
+  ✅ PASS (286.7s) | 图表 p3_full_cmb_sn_verdict.png (541 KB)
 
 [运行] p5_sm_gauge_chiral_audit.py —— P5 专项：3+1D 规范群、Overlap 手性费米子、Connes 32×32 与八元数扫雷
-  ✅ PASS (2.6s) | 图表 p5_sm_gauge_chiral_verdict.png (504 KB)
+  ✅ PASS (2.5s) | 图表 p5_sm_gauge_chiral_verdict.png (463 KB)
+
+[运行] p5_cabinet2_sigma_rge_audit.py —— P5 深挖：Connes 实单态 σ 2-loop RGE 真空稳定与 CCvS Pati-Salam 精确统一
+  ✅ PASS (51.3s) | 图表 p5_cabinet2_sigma_verdict.png (427 KB)
+
+[运行] boss3_32d_minimality_ng_audit.py —— Boss #3：KO-6 32 维代数极小性 + Machacek-Vaughn 2-loop 跨代扫描 (N_g=1..9) + LHC 红线
+  ✅ PASS (2.7s) | 图表 boss3_32d_minimality_ng_verdict.png (477 KB)
+
+[运行] boss4_bh_strongfield_random_overlap_audit.py —— Boss #4：强场黑洞 ASS5 视界软化/PBH 残余 + 随机泊松 Delaunay 环面 Overlap 手性零模
+  ✅ PASS (3.8s) | 图表 boss4_bh_random_overlap_verdict.png (585 KB)
 
 [运行] audit_v1_redteam.py —— 敌对审稿核查：MICROSCOPE 10^-15 WEP 与零拟合 γ 压力测试
   ✅ PASS (4.8s) | 纯数值断言通过
 
-[运行] lean4_formal (lake build) —— Lean 4.36.0 核心公理 A1-A3 与 P1/P2/P4/P5 零 sorry 形式化证明
-  ✅ PASS (0.2s) | Lean 4 全库编译通过，20 条 #print axioms 零 sorryAx
+[运行] lean4_formal (lake build) —— Lean 4.36.0 核心公理 A1-A3、P1/P2/P4/P5 与 32 维极小性零 sorry 证明
+  ✅ PASS (0.9s) | Lean 4 全库编译通过，22 条 #print axioms 零 sorryAx
 
-====================================================================================
-🎉 全部 11 项 Python 实算脚本、10 张图表与 Lean 4 形式化证明库验收通过！总耗时 367.5s
-
-====================================================================================
-《v1.5 二类柜专项深挖增量真机验收》（新增第 12–13 项脚本 + 第 11–12 张图表 + Lean 4 复核）
-====================================================================================
-
-[运行] p4_cabinet2_micro_deepdive.py —— P4-Micro 专项：Bianchi 劈裂、Bellini-Sawicki Horndeski KGB 无鬼构造、纯几何障碍与 2000 轨迹 Sorkin MC
-  ✅ PASS (4.3s) | 图表 p4_cabinet2_micro_verdict.png (878 KB)
-
-[运行] p5_cabinet2_sigma_rge_audit.py —— P5-Sigma 专项：2-loop PDG2024 SM、Connes 实单态 σ 7 变量 RGE 与 CCvS Pati-Salam 0.00% 无超对称大统一
-  ✅ PASS (55.7s) | 图表 p5_cabinet2_sigma_verdict.png (457 KB)
-
-[复核] lean4_formal (lake build) —— Lean 4.36.0 零 sorry 形式化证明库
-  ✅ PASS (0.2s) | 18/18 jobs 编译通过，20 条 #print axioms 零 sorryAx
-
-====================================================================================
-🎉 v1.5 全套 14/14 项验收（13 项 Python 实算脚本 + 12 张图表 + Lean 4 证明库）全部通过！增量耗时 60.2s
-
-====================================================================================
-《v1.6 二类柜专项深挖 #3/#4 增量真机验收》（新增第 14–15 项脚本 + 第 13–14 张图表 + P4-Micro 同步复核）
-====================================================================================
-
-[运行] p2_cabinet2_rsg_eta_audit.py —— P2-RSG 专项：Rideout-Sorkin CSG 实权零引力 No-Go、传递渗流维数与 η=0.5 三等价原理
-  ✅ PASS (2.6s) | 图表 p2_cabinet2_rsg_eta_verdict.png (532 KB)
-
-[运行] p4_cabinet2_trace_action_audit.py —— P4-TraceAction 专项：视界体迹等分零参数导出 γ=1/6、四大迹作用量排雷与 Vainshtein 屏蔽
-  ✅ PASS (2.3s) | 图表 p4_cabinet2_trace_action_verdict.png (479 KB)
-
-[运行] p4_cabinet2_micro_deepdive.py —— P4-Micro 复核：同步 KYY (2011) / Bellini-Sawicki (2014) 12 位精确符号
-  ✅ PASS (3.5s) | 图表 p4_cabinet2_micro_verdict.png (875 KB)
-
-[复核] lean4_formal (lake build) —— Lean 4.36.0 零 sorry 形式化证明库
-  ✅ PASS (0.3s) | 18/18 jobs 编译通过，20 条 #print axioms 零 sorryAx
-
-====================================================================================
-🎉 v1.6 全套 16/16 项验收（15 项 Python 实算脚本 + 14 张图表 + Lean 4 证明库）全部通过！增量耗时 8.7s
-
-====================================================================================
-《v1.6 国际期刊全英文出版图复验》（全部 9 张三部曲论文插图转为 DejaVu Sans 纯英文版）
-====================================================================================
-
-  ✅ PASS ( 22.3s) | p1_bd_operator_verdict.png             ( 609 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS (  2.9s) | p2_cq_jump_verdict.png                 ( 542 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS (  2.8s) | p2_cabinet2_rsg_eta_verdict.png        ( 517 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS ( ~270s) | p3_full_cmb_sn_verdict.png             ( 542 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS ( 31.9s) | p4_dark_energy_verdict.png             ( 493 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS (  3.8s) | p4_cabinet2_micro_verdict.png          ( 861 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS (  2.4s) | p4_cabinet2_trace_action_verdict.png   ( 464 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS (  2.6s) | p5_sm_gauge_chiral_verdict.png         ( 464 KB) [English DejaVu Sans, visually audited]
-  ✅ PASS (55-80s) | p5_cabinet2_sigma_verdict.png          ( 428 KB) [English DejaVu Sans, visually audited]
-
-🎉 全部 9 张三部曲国际期刊纯英文插图重算通过并逐一目检零瑕疵，v1.6 发布包已同步重打！
+========================================================================================
+🎉 全部 19 项 Python 实算脚本、18 张图表与 Lean 4 形式化证明库验收通过！总耗时 467.8s
