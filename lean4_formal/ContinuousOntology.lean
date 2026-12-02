@@ -4,13 +4,14 @@ import ContinuousOntology.P1_BDOperator
 import ContinuousOntology.P2_CQJumpTradeoff
 import ContinuousOntology.P4_DarkEnergyGSL
 import ContinuousOntology.P5_Anomalies
+import ContinuousOntology.P20_LocalTomography
 import ContinuousOntology.Models
 
 /-!
-# Continuous Ontology Causal-Growth Framework — Root Formalization Module
+# Continuous Ontology Causal-Growth Framework — Root Formalization Module (v3.0)
 
 Zero-dependency, zero-`sorry`, zero-custom-axiom Lean 4.36.0 machine proofs
-covering Axioms A1–A3 and core mathematical theorems of P1, P2, P4, and P5.
+covering Axioms A1–A3 and core mathematical theorems of P1, P2, P4, P5, P11, and P20.
 -/
 
 -- Explicit kernel-axiom audit: every core theorem uses ONLY standard Lean axioms
@@ -37,5 +38,10 @@ covering Axioms A1–A3 and core mathematical theorems of P1, P2, P4, and P5.
 #print axioms ContinuousOntology.P5.p5_dai_freed_min_n4
 #print axioms ContinuousOntology.P5.p11_ps_2bidoublet_ng_le_4
 #print axioms ContinuousOntology.P5.p11_pure_qft_ng_window_3_or_4
+#print axioms ContinuousOntology.P20.p20_local_tomography_factorization
+#print axioms ContinuousOntology.P20.p20_local_tomography_iff_zero_or_two
+#print axioms ContinuousOntology.P20.p20_real_qm_fails_tomography
+#print axioms ContinuousOntology.P20.p20_quaternion_qm_fails_tomography
+#print axioms ContinuousOntology.P20.p20_complex_qubit_bloch_dim_three
 #print axioms ContinuousOntology.Models.finChainGrow
 #print axioms ContinuousOntology.Models.p4_gsl_concrete_exactRat
