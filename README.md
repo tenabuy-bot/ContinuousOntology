@@ -4,6 +4,10 @@
 > `SHA256SUMS.txt` in this repository is regenerated for the repository tree; the archive's own
 > manifest travels inside the Zenodo zip.
 
+[![CI](https://github.com/tenabuy-bot/ContinuousOntology/actions/workflows/verify.yml/badge.svg)](https://github.com/tenabuy-bot/ContinuousOntology/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24627025.svg)](https://doi.org/10.5281/zenodo.24627025)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--1484--4984-a6ce39.svg)](https://orcid.org/0009-0003-1484-4984)
+
 # Continuous Ontology Causal-Growth Framework — Official v3.1 Release (P1–P23 Full-Universe + Purified Potential Edition)
 
 **Author:** Wei Xiong (熊巍)  
