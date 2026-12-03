@@ -1,0 +1,9 @@
+﻿# Lean build artifacts
+lean4_formal/.lake/
+.lake/
+# Python
+__pycache__/
+*.pyc
+# Editor / OS
+.DS_Store
+Thumbs.db
