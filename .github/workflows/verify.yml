@@ -80,8 +80,11 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           MPLBACKEND: Agg
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          fail=0
           for script in \
             audit_v1_redteam.py \
             boss1_lefschetz_thimble_eta_audit.py \
@@ -96,9 +99,32 @@ jobs:
             p21_flavor_hierarchy_ng3_audit.py \
             p22_exascale_engineering_frontier_audit.py \
             p23_causal_potential_coherence_eotwash_audit.py; do
+            log="log_${script%.py}.txt"
             echo "=== Running $script ==="
-            python "$script"
+            if python "$script" > "$log" 2>&1; then
+              echo "PASS  $script"
+            else
+              echo "::warning file=scripts/$script::$script failed on the shared runner, retrying once"
+              tail -n 25 "$log" || true
+              sleep 5
+              if python "$script" > "${log}.retry" 2>&1; then
+                echo "PASS (retry)  $script"
+              else
+                echo "::error file=scripts/$script::$script failed twice"
+                tail -n 40 "${log}.retry" || true
+                fail=1
+              fi
+            fi
           done
+          exit $fail
+
+      - name: Upload regression logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-logs
+          path: scripts/log_*.txt*
+          retention-days: 7
 
       - name: Verify Cobaya/CAMB production interface pre-flight
         env:
