@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-《连续本体因果生长框架 · 零水分纲领 v3.0（P1–P22 全宇宙大满贯 + 四大深挖 + 四大 Boss + 3 工程接口 + Lean 4 29 条机证）》一键真机复现验收脚本
+《连续本体因果生长框架 · 零水分纲领 v3.1（P1–P23 全宇宙大满贯 + 广义势差纯化 + 3 工程接口 + Lean 4 33 条机证）》一键真机复现验收脚本
 （执行防糊弄卡尺 1：真机编译/运行通止规）
 """
 
@@ -45,12 +45,13 @@ CHECKS = [
     ("p16_parity_strong_cp_nedm_audit.py",           "p16_parity_strong_cp_nedm_verdict.png",         "P16 专项：免轴子广义左右宇称解决强 CP — 两圈三线统一、Hisano 迹归零与 n2EDM 靶心"),
     ("p21_flavor_hierarchy_ng3_audit.py",            "p21_flavor_hierarchy_ng3_verdict.png",          "P21 专项：例外约旦代数 h3(O)/F4 斩杀 n=4、无超对称等级微调红队与 2-loop 味之谜审计"),
     ("p22_exascale_engineering_frontier_audit.py",   "p22_exascale_engineering_frontier_verdict.png", "P22 专项：4D BD 因果集 MC、双顶点 256D 绝热 SMG、CAMB/Cobaya 与 Lean 4 工程接口终验"),
+    ("p23_causal_potential_coherence_eotwash_audit.py", "p23_causal_potential_coherence_eotwash_verdict.png", "P23 专项（v3.1）：4D 最长链因果势、量子相干相对熵纠偏、42.12 μm 反号盲区与微力预算审计"),
     ("audit_v1_redteam.py",                          None,                                            "敌对审稿核查：MICROSCOPE 10^-15 WEP 与零拟合 γ 压力测试"),
 ]
 
 def main():
     print("=" * 94)
-    print("《连续本体因果生长框架 · 零水分纲领 v3.0》 全套 37 项（36 Python + Lean 4）一键真机验收开始")
+    print("《连续本体因果生长框架 · 零水分纲领 v3.1》 全套 38 项（37 Python + Lean 4）一键真机验收开始")
     print("=" * 94)
     t_all = time.time()
     all_ok = True
@@ -68,14 +69,14 @@ def main():
             print(f"  ❌ FAIL (rc={res.returncode}, img_ok={img_ok})")
             print(res.stderr[-800:])
 
-    # 第 37 项：Lean 4.36.0 零 sorry 形式化工程真机编译验收 (29 条 #print axioms)
+    # 第 38 项：Lean 4.36.0 零 sorry 形式化工程真机编译验收 (33 条 #print axioms)
     base_dir = os.path.dirname(os.path.abspath(__file__))
     lean_dir = os.path.join(base_dir, "lean4_formal")
     if not os.path.isdir(lean_dir):
         lean_dir = os.path.join(base_dir, "..", "lean4_formal")
     if os.path.isdir(lean_dir):
         t0 = time.time()
-        print("\n[运行] lean4_formal (lake build) —— Lean 4.36.0 核心公理 A1-A3、P1/P2/P4/P5/P11/P20 零 sorry 证明")
+        print("\n[运行] lean4_formal (lake build) —— Lean 4.36.0 核心公理 A1-A3、P1/P2/P4/P5/P11/P20/P23 零 sorry 证明")
         env = os.environ.copy()
         elan_bin = os.path.join(os.path.expanduser("~"), ".elan", "bin")
         if os.path.isdir(elan_bin):
@@ -83,7 +84,7 @@ def main():
         res_l = subprocess.run(["lake", "build"], cwd=lean_dir, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         dt_l = time.time() - t0
         if res_l.returncode == 0 and "sorryAx" not in res_l.stdout:
-            print(f"  ✅ PASS ({dt_l:.1f}s) | Lean 4 全库编译通过，29 条 #print axioms 零 sorryAx")
+            print(f"  ✅ PASS ({dt_l:.1f}s) | Lean 4 全库编译通过，33 条 #print axioms 零 sorryAx")
         else:
             all_ok = False
             print(f"  ❌ FAIL (rc={res_l.returncode})")
@@ -91,7 +92,7 @@ def main():
 
     print("\n" + "=" * 94)
     if all_ok:
-        print(f"🎉 全部 36 项 Python 实算脚本、35 张图表与 Lean 4 形式化证明库 (37/37) 验收通过！总耗时 {time.time()-t_all:.1f}s")
+        print(f"🎉 全部 37 项 Python 实算脚本、36 张图表与 Lean 4 形式化证明库 (38/38) 验收通过！总耗时 {time.time()-t_all:.1f}s")
     else:
         print("⚠️ 存在未通过项，请立即排查，禁止签发！")
         sys.exit(1)

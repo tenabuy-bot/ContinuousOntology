@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "Continuous Ontology Causal-Growth Framework (v3.0): Endogenous Dark Matter and Leptogenesis, Axion-Free Strong CP via Generalized Parity, Six-Pillar Unification, Complex-Hilbert Axioms, and a 130-Theorem Sorry-Free Lean 4 Formalization",
+    "title": "Continuous Ontology Causal-Growth Framework (v3.1): Purified Causal-Potential Coherence, Lorentzian Longest-Chain Super-Additivity, Irremovable Gravitational Decoherence, and a 134-Theorem Sorry-Free Lean 4 Formalization",
     "upload_type": "software",
     "publication_date": "2026-12-02",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "language": "eng",
     "creators": [
       {
@@ -11,32 +11,29 @@
         "affiliation": "Independent Researcher"
       }
     ],
-    "description": "Bit-reproducible computational, cosmological, particle-physics and Lean 4.36.0 formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework, official v3.0 release (P1–P22). Three journal-ready LaTeX manuscripts, 36 verified Python audit scripts plus 3 live production interfaces, 35 publication-grade figures, official public datasets, and an 8-module 130-theorem zero-sorry Lean 4 formalization with 29 kernel axiom audits. New in v3.0: endogenous dark matter (P14), minimal 2RHN thermal leptogenesis (P15), axion-free strong CP from generalized parity (P16), endogenous (σ,h) inflation with six-pillar unification (P17), quantum chaos and the universal black-hole ceiling (P18), the ringdown/echo red-team audit (P19), the machine-proved complex-Hilbert and Born-rule uniqueness (P20), the exceptional Jordan and hierarchy audit (P21), and the exascale benchmarks with production interfaces (P22).",
+    "description": "Bit-reproducible computational, cosmological, particle-physics and Lean 4.36.0 formal-proof archive for the strictly (3+1)-dimensional Continuous Ontology Causal-Growth Framework, official v3.1 release (P1–P23). Three journal-ready LaTeX manuscripts, 37 verified Python audit scripts plus 3 live production interfaces, 36 publication-grade figures, official public datasets, and a 10-file, 134-theorem zero-sorry Lean 4 formalization with 33 kernel axiom audits. New in v3.1: the purified causal-potential coherence module P23, with four new machine-checked theorems (longest-chain super-additivity, strict monotonicity, a shortest-chain counterexample, and the irremovable gravitational decoherence floor), four quantitative audits (Minkowski diamond scaling, coherence relative entropy, the 42.12 μm public-phenomenology red team, and the micrometre force budget), and the purified Theory Dictionary v2.0.",
     "access_right": "open",
     "license": "MIT",
     "keywords": [
       "Causal set theory",
+      "Lorentzian longest chain",
+      "Brightwell-Gregory scaling",
       "Rideout-Sorkin sequential growth",
       "Picard-Lefschetz steepest descent",
       "Benincasa-Dowker operator",
       "Classical-quantum gravity",
       "Gravitational decoherence",
+      "Relative entropy of coherence",
       "Inflationary B-modes",
       "Dark matter freeze-in",
       "Thermal leptogenesis",
-      "Strong CP problem",
-      "Generalized parity",
+      "Axion-free strong CP",
       "Pati-Salam unification",
-      "SYK model",
-      "Quantum chaos",
-      "OTOC",
-      "Local tomography",
-      "Born rule",
+      "Eot-Wash fifth force",
+      "Casimir force",
       "Exceptional Jordan algebra",
-      "Symmetry-protected topological phase",
-      "Lean 4 formalization",
-      "Reproducible research"
+      "Lean 4 formalization"
     ],
-    "notes": "AI-assisted numerical scripting, symbolic auditing, and Lean 4 proof engineering transparently disclosed in the manuscripts and README; every script, Monte Carlo, CAMB/emcee run, 2-loop RGE solver, and Lean 4 kernel check was executed and verified locally (37/37 PASS on 2026-12-02)."
+    "notes": "AI-assisted numerical scripting, symbolic auditing, and Lean 4 proof engineering transparently disclosed in the manuscripts and README; every script, Monte Carlo, CAMB/emcee run, 2-loop RGE solver, and Lean 4 kernel check was executed and verified locally (38/38 PASS on 2026-12-02)."
   }
 }

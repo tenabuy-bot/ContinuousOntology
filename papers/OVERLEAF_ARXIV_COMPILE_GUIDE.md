@@ -7,7 +7,7 @@ All three manuscripts (`PaperA_CausalSet_CQ_Gravity.tex`, `PaperB_OpenBubble_Dar
 
 ## Option 1: Overleaf
 
-Upload `ContinuousOntology_v3.0_Zenodo.zip` into a new Overleaf project, select the manuscript and recompile.
+Upload `ContinuousOntology_v3.1_Zenodo.zip` into a new Overleaf project, select the manuscript and recompile.
 
 ## Option 2: arXiv
 

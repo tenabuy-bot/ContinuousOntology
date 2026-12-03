@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{xcolor}
+
+\geometry{margin=2.4cm}
+\graphicspath{{./}{../}{../figures/}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black
+}
+
+\newtheorem{theorem}{Theorem}
+
+\title{\bfseries Nonlocal Causal-Horizon Equipartition Dark Energy: Covariant Stability, Thermodynamic Bounds, and Full-Boltzmann Confrontation with Planck, DESI DR2, and Full-Covariance Type Ia Supernovae}
+
+\author{Wei Xiong\thanks{Independent researcher. ORCID: \url{https://orcid.org/0009-0003-1484-4984}. Code, public data interfaces, Lean~4 proofs, and \texttt{Cobaya}/\texttt{CAMB} configuration files are archived at \url{https://doi.org/10.5281/zenodo.24627025} and \url{https://github.com/tenabuy-bot/ContinuousOntology}.}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Baryon acoustic oscillation (BAO) measurements from DESI Data Release~2 combined with Cosmic Microwave Background (CMB) and recalibrated Type~Ia supernova datasets indicate a moderate preference for evolving dark energy over flat $\Lambda$CDM, typically parameterized via the two-parameter Chevallier--Polarski--Linder (CPL) ansatz. To test whether a more tightly constrained, physically bounded evolution can fit the same observations with fewer free parameters, we analyze a one-parameter (and zero-extra-parameter locked) horizon-equipartition dark energy law, $d\ln\rho_{\mathrm{DE}}/d\ln a = 3\gamma(\Omega_m - \Omega_{\mathrm{DE}})$, together with its causal, purely forward nonlocal realization sourced by the retarded d'Alembertian $\Box_R^{-1}$. First, we establish the Bianchi-identity separation between matter-coupled varying $\Lambda(t)$ and matter-conserving dark energy, construct an explicit ghost-free, subluminal, GW170817-exact ($c_T \equiv c$) covariant Horndeski Kinetic Gravity Braiding (KGB) realization across the phantom-divide crossing $z_{\mathrm{cross}} \approx 0.33$ ($c_s^2 \in [0.24, 0.39]$, nonlinear Vainshtein radius $r_V = 104.8\,\mathrm{pc}$, Cassini $|\gamma_{\mathrm{PPN}}-1| = 5.67\times 10^{-11}$), derive the rational coupling $\gamma = 1/6$ from apparent-horizon bulk-trace vs.\ surface degree-of-freedom equipartition (automatically decoupling during radiation domination via $T^{(r)\mu}{}_\mu \equiv 0$), and prove---with formal Lean~4 verification---that the apparent-horizon Generalized Second Law ($\dot{S}_H > 0$) and Null Energy Condition ($\dot{H} < 0$) hold for all $\Omega_m \in [0, 1]$ if and only if $0 < \gamma < 3 + 2\sqrt{2}$. Second, on a 24-constraint baseline (Planck~2018 compressed priors, DESI~DR2 BAO, SDSS/eBOSS RSD, DESI~DR1 Full-Shape $\sigma_8$, and KiDS-Legacy~2025 $S_8$), we test eight alternative local, holographic, geometric, nonlocal, and stochastic models, identifying a pure-geometry obstruction for comoving-horizon laws $\rho_{\mathrm{DE}}\propto(aH)^{-p}$ (which cross prematurely at $q=0$, $z\approx 0.71$) and constraining screened retarded memory models to the fast-equilibration regime $m_H \gtrsim 6H$. Third, integrating the background and perturbations in \texttt{CAMB 2.0.5} (\texttt{DarkEnergyPPF}) against Planck~2018 binned TT/TE/EE and low-$\ell$ ISW spectra, exact $9\times 9$-covariance Planck~PR4 NPIPE lensing, DESI~DR2 BAO, SDSS/eBOSS RSD, and two independent full-covariance supernova compilations---Pantheon+ ($1{,}590$ SNe, $1{,}861$ total data points) and DES-Dovekie ($1{,}820$ SNe, $2{,}091$ total data points)---our pipeline reproduces the DESI~DR2 CPL benchmark within $0.01\text{--}0.13\sigma$. Without adding extra parameters, Markov equipartition ($\gamma = 1/6, 1/4$) achieves $\Delta\mathrm{BIC} = -9.54$ to $-11.07$ (Pantheon+) and $-10.61$ to $-12.78$ (DES-Dovekie), while the pure-forward nonlocal model NL-3 ($\mu_H = 10, \gamma = 1/6$) attains $\Delta\mathrm{BIC} = -9.30$ (Pantheon+) and $-10.28$ (DES-Dovekie), whereas massless pure-phantom NL-1 is disfavored once full supernova covariances are included ($\Delta\mathrm{BIC} = +0.30, +1.37$). Deterministic \texttt{emcee} chains exclude $\gamma = 0$ at $2.63\sigma$ (Pantheon+) and $2.91\sigma$ (DES-Dovekie) while locking $H_0 \approx 68.1\text{--}68.3\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. We transparently note that the present CMB likelihood uses official binned diagonal high-$\ell$ errors, and we provide drop-in \texttt{Cobaya}/\texttt{CAMB} configuration files to enable full-foreground Planck \texttt{Plik}/\texttt{HiLLiPoP} follow-up runs.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Dynamical dark energy; nonlocal cosmology; DESI DR2; Planck PR4 lensing; Pantheon+; DES-Dovekie; Horndeski KGB; generalized second law.
+
+\section{Introduction}
+\label{sec:intro}
+
+Recent baryon acoustic oscillation (BAO) measurements from DESI Data Release~2 \cite{DESI2025DR2}, analyzed jointly with Cosmic Microwave Background (CMB) observations \cite{Planck2018Params,Carron2022PR4} and recalibrated Type~Ia supernova compilations \cite{Brout2022Pantheon,DES2024SN5YR,Popovic2025Dovekie}, exhibit a $2.5\text{--}3.9\sigma$ preference for time-varying dark energy over flat $\Lambda$CDM. In most analyses this preference is quantified using the two-parameter Chevallier--Polarski--Linder (CPL) parameterization $w(a) = w_0 + w_a(1-a)$. While flexible, CPL incurs a substantial Bayesian Information Criterion (BIC) penalty ($2\ln N$), permits unbounded phantom behavior at high redshift unless restricted, and correlates strongly with $(H_0, \Omega_m, S_8)$ when supernovae are varied.
+
+In this work we investigate a tightly constrained, asymptotically bounded alternative motivated by apparent-horizon thermodynamics \cite{Padmanabhan2012} and causal retarded matter-trace memory \cite{Johnston2009}:
+\begin{equation}
+  \frac{d\ln\rho_{\mathrm{DE}}}{d\ln a} = 3\gamma\,\big(\Omega_m(a) - \Omega_{\mathrm{DE}}(a)\big)
+  \;\Longleftrightarrow\;
+  w_{\mathrm{eff}}(a) = -1 - \gamma\,\big(\Omega_m(a) - \Omega_{\mathrm{DE}}(a)\big),
+  \label{eq:equipartition}
+\end{equation}
+where $\gamma > 0$ is a single dimensionless coupling constant (or fixed with zero extra free parameters to $\gamma = 1/6$ by apparent-horizon bulk-trace equipartition). Equation~\eqref{eq:equipartition} enforces a smooth crossing of the phantom divide $w_{\mathrm{eff}} = -1$ strictly at matter--dark-energy equality $\Omega_m(a) = \Omega_{\mathrm{DE}}(a)$ ($z_{\mathrm{cross}} \approx 0.32\text{--}0.34$), approaches $w_{\mathrm{eff}} \to -1 - \gamma$ in the matter era (where $\Omega_{\mathrm{DE}} \ll 1$ keeps early dark energy negligible), and relaxes asymptotically to $w_{\mathrm{eff}} \to -1 + \gamma > -1$ in the future.
+
+Our goal is to subject Eq.~\eqref{eq:equipartition} and its forward-causal nonlocal counterpart to a systematic theoretical and observational stress test:
+\begin{enumerate}
+  \item Clarify the covariant realization via Horndeski Kinetic Gravity Braiding (KGB), verify ghost-free subluminal perturbation evolution across $w = -1$ and Solar-System Vainshtein screening, and prove the exact horizon Generalized Second Law (GSL) stability bound (Sec.~\ref{sec:covariant_gsl});
+  \item Benchmark Eq.~\eqref{eq:equipartition} against eight competing dark energy mechanisms on a uniform 24-constraint dataset, exposing a general \emph{Pure-Geometry Obstruction} for curvature-driven laws (Sec.~\ref{sec:micro_arena});
+  \item Formulate strictly forward-causal nonlocal retarded matter-trace ODEs (\textbf{NL-1}, \textbf{NL-2}, \textbf{NL-3}) requiring zero background inversion, and quantify the horizon equilibration bound $m_H \gtrsim 6H$ (Sec.~\ref{sec:nonlocal});
+  \item Confront both the Markov equipartition law and the pure-forward nonlocal models with official \texttt{CAMB 2.0.5} CMB, PR4 lensing, DESI~DR2 BAO, RSD, and two independent full-covariance supernova compilations (Pantheon+ and DES-Dovekie), and document exact falsification criteria and remaining methodological limitations (Secs.~\ref{sec:full_boltzmann}--\ref{sec:discussion}).
+\end{enumerate}
+
+\section{Covariant Realization, Perturbation Stability, and Horizon Thermodynamics}
+\label{sec:covariant_gsl}
+
+\subsection{Bianchi-Identity Split and Ghost-Free Horndeski KGB Realization}
+
+Enforcing the contracted Bianchi identity $\nabla^\mu G_{\mu\nu} \equiv 0$ separates two distinct covariant implementations of Eq.~\eqref{eq:equipartition}:
+\begin{enumerate}
+  \item \emph{Interacting varying $\Lambda(t)$ (Branch~P-II):} A pure vacuum stress tensor $T^{(\Lambda)}_{\mu\nu} = -\rho_\Lambda(t) g_{\mu\nu}$ ($p_\Lambda \equiv -\rho_\Lambda$) requires non-zero matter--vacuum exchange, $\dot{\rho}_m + 3H\rho_m = -\dot{\rho}_\Lambda$.
+  \item \emph{Matter-conserving dark energy (Branch~P-I):} Enforcing $\nabla^\mu T^{(m)}_{\mu\nu} \equiv 0$ independently implies an effective dark-energy pressure $p_{\mathrm{DE}} = -\rho_{\mathrm{DE}} + \Pi$ with bulk stress $\Pi = -\gamma(\Omega_m - \Omega_{\mathrm{DE}})\rho_{\mathrm{DE}}$, verified numerically to $1.58\times 10^{-5}$ (\texttt{p4\_cabinet2\_micro\_deepdive.py}).
+\end{enumerate}
+
+By Vikman's theorem \cite{Vikman2005}, a single minimally coupled canonical scalar field cannot smoothly cross $w = -1$ without developing a ghost or gradient instability. By contrast, within minimally coupled covariant Horndeski Kinetic Gravity Braiding (KGB) \cite{Deffayet2010KGB,Kobayashi2011KYY},
+\begin{equation}
+  \mathcal{L} = \frac{M_{\mathrm{Pl}}^2}{2} R + K(\phi, X) - G_3(\phi, X)\Box\phi + \mathcal{L}_m[g_{\mu\nu}],
+\end{equation}
+tensor perturbations propagate identically at the speed of light ($c_T \equiv c$, satisfying GW170817 identically) and matter obeys the weak equivalence principle ($\eta_{\mathrm{EP}} \equiv 0$). Adopting the convention $\Theta_{\mathrm{KYY}} = M_{\mathrm{Pl}}^2 H (1 - \frac{1}{2}\alpha_B)$ with $\alpha_B = 2\dot{\phi} X G_{3X}/(M_{\mathrm{Pl}}^2 H)$ (matching Bellini--Sawicki \cite{Bellini2014} via $\hat{\alpha}_B^{\mathrm{BS}} = -\frac{1}{2}\alpha_B$ and $\alpha_M = \alpha_T = 0$), scalar perturbation stability is governed by $Q_s = 2D/(2-\alpha_B)^2$ ($D = \alpha_K + \frac{3}{2}\alpha_B^2 > 0$) and
+\begin{equation}
+  D\,c_s^2 = (2 - \alpha_B)\!\left(-\frac{\dot{H}}{H^2} + \frac{1}{2}\alpha_B\right) + \frac{d\alpha_B}{d\ln a} - 3\Omega_m - 4\Omega_r.
+  \label{eq:bellini_cs2}
+\end{equation}
+Choosing $\alpha_B(a) = c_B\Omega_{\mathrm{DE}}(a) > 0$ and $\alpha_K(a) = c_K\Omega_{\mathrm{DE}}(a)$ (automatically vanishing at high redshift to recover General Relativity), explicit reconstruction of $K(\phi,X) = -V(\phi) + k_1(\phi)X + k_2(\phi)X^2$ and $G_3(\phi,X) = g_3(\phi)X$ reproduces the P-I background to $4.1\times 10^{-16}$ and cross-checks Kobayashi--Yamaguchi--Yokoyama $(\mathcal{G}_S, \mathcal{F}_S)$ \cite{Kobayashi2011KYY} against Eq.~\eqref{eq:bellini_cs2} to $\delta Q_s/Q_s = 1.18\times 10^{-15}$ and $\delta c_s^2 = 3.84\times 10^{-12}$ (\texttt{p4\_cabinet2\_trace\_action\_audit.py}):
+\begin{itemize}
+  \item $\gamma = 1/6$ ($c_B = 0.45, c_K = 2.5$): $\min(Q_s) = 1.17\times 10^{-10} > 0$, $c_s^2(a) \in [0.2668, 0.3855] \subset (0, 1]$;
+  \item $\gamma = 1/4$ ($c_B = 0.60, c_K = 3.5$): $\min(Q_s) = 3.74\times 10^{-11} > 0$, $c_s^2(a) \in [0.2393, 0.3819] \subset (0, 1]$.
+\end{itemize}
+Around a solar-mass source, nonlinear Vainshtein screening \cite{Kimura2012Vainshtein} yields $r_V = 104.8\,\mathrm{pc}$ ($106.2\,\mathrm{pc}$ for $\gamma = 1/4$), suppressing the Solar-System post-Newtonian deviation at Saturn ($9.5\,\mathrm{AU}$) to $|\gamma_{\mathrm{PPN}} - 1| = 5.67\times 10^{-11}$ ($4.1\times 10^5\times$ below the Cassini bound $2.3\times 10^{-5}$ \cite{Bertotti2003Cassini}) and lunar laser ranging to $|\delta G/G|_{\mathrm{LLR}} = 1.26\times 10^{-16}$ (Fig.~\ref{fig:p4_trace}b--c). This ghost-free EFT embedding underpins the Parameterized Post-Friedmann (\texttt{DarkEnergyPPF}) perturbation treatment used in Sec.~\ref{sec:full_boltzmann}.
+
+\subsection{Apparent-Horizon Bulk-Trace Equipartition and Trace-Action Red-Team Audit}
+\label{sec:horizon_equipartition}
+
+Following Padmanabhan's holographic equipartition framework \cite{Padmanabhan2012}, comparing the apparent-horizon surface degrees of freedom $N_{\mathrm{sur}} = 4\pi/(G H^2)$ with the bulk matter-trace degrees of freedom $N_m \equiv 2\int_{V_H}(-T^{(m)\mu}{}_\mu)\,dV/T_H$ and dark-energy degrees of freedom $N_{\mathrm{DE}} \equiv 2\rho_{\mathrm{DE}} V_H/T_H$ (using $T_H = H/(2\pi)$ and $V_H = 4\pi/(3H^3)$) gives the exact algebraic ratio
+\begin{equation}
+  \frac{N_m - N_{\mathrm{DE}}}{N_{\mathrm{sur}}}
+  = \frac{1}{2}\big(\Omega_m - \Omega_{\mathrm{DE}}\big)
+  = 3\!\left(\frac{1}{6}\right)\!\big(\Omega_m - \Omega_{\mathrm{DE}}\big),
+  \label{eq:horizon_dof}
+\end{equation}
+which fixes $\gamma = 1/6$ with zero free parameters. Because relativistic radiation is traceless ($-T^{(r)\mu}{}_\mu = \rho_r - 3p_r \equiv 0$), the driving source switches off automatically during radiation domination ($\Omega_{\mathrm{DE}}(z=1000) = 9.33\times 10^{-11}$), leaving Big Bang Nucleosynthesis and recombination undisturbed (Fig.~\ref{fig:p4_trace}a).
+
+To check whether simpler local covariant actions can mediate the same matter-trace coupling, we audited three alternatives (\texttt{p4\_cabinet2\_trace\_action\_audit.py}, Fig.~\ref{fig:p4_trace}d): (i)~local $f(R,T)$ gravity \cite{Harko2011fRT} violates $\nabla^\mu T^{(m)}_{\mu\nu}=0$ and faces a terrestrial density ratio $\rho_\oplus/\rho_{\mathrm{crit}} = 6.31\times 10^{29}$; (ii)~conformal coupling $A(\phi)T^{(m)}$ fails Vikman's crossing bound and violates Cassini by $7{,}180\times$ ($|\gamma_{\mathrm{PPN}}-1| = 0.165$); and (iii)~purely disformal coupling $\bar{g}_{\mu\nu} = g_{\mu\nu} + M_{\mathrm{dis}}^{-4}\partial_\mu\phi\partial_\nu\phi$ clashes with collider/astrophysical bounds ($M_{\mathrm{dis}} \sim 1.88\,\mathrm{meV}$ vs.\ $650\,\mathrm{GeV}$). Thus minimally coupled KGB with Vainshtein screening and the nonlocal retarded operator of Sec.~\ref{sec:nonlocal} remain the only viable covariant carriers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p4_cabinet2_trace_action_verdict.png}
+  \caption{Apparent-horizon bulk-trace equipartition and covariant screening audit (\texttt{p4\_cabinet2\_trace\_action\_audit.py}): (a)~Degree-of-freedom ratio $(N_m - N_{\mathrm{DE}})/N_{\mathrm{sur}} = \frac{1}{2}(\Omega_m - \Omega_{\mathrm{DE}})$ fixing $\gamma = 1/6$ with automatic radiation decoupling; (b)~Smooth reconstructed KGB action functions $(V, k_1, k_2, g_3)$; (c)~Solar-System Vainshtein screening ($r_V = 104.8\,\mathrm{pc}$) suppressing $|\gamma_{\mathrm{PPN}}-1|$ to $5.67\times 10^{-11}$; (d)~Four-action covariant red-team comparison.}
+  \label{fig:p4_trace}
+\end{figure}
+
+\subsection{Exact Horizon Generalized Second Law and NEC Stability Threshold}
+
+For the apparent-horizon Gibbons--Hawking entropy $S_H = \pi/(G H^2)$, flat FLRW evolution yields
+\begin{equation}
+  \frac{1}{3}\frac{d\ln S_H}{d\ln a} = -\frac{2}{3}\frac{\dot{H}}{H^2} = 1 + w_{\mathrm{tot}}(\Omega_m)
+  = \Omega_m + \gamma(1 - \Omega_m)(1 - 2\Omega_m),
+  \label{eq:gsl_factor}
+\end{equation}
+neglecting late-time radiation.
+
+\begin{theorem}[Exact Horizon GSL and NEC Stability Bound]
+\label{thm:gsl}
+For $\gamma > 0$, the horizon entropy growth factor $g(\gamma, x) = 2\gamma x^2 + (1 - 3\gamma)x + \gamma$ satisfies $g(\gamma, x) > 0$ for all $x = \Omega_m \in [0, 1]$ if and only if
+\begin{equation}
+  0 < \gamma < \gamma_{\max} \equiv 3 + 2\sqrt{2} \approx 5.8284.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Completing the square yields $8\gamma\,g(\gamma, x) = [4\gamma x + (1-3\gamma)]^2 - (\gamma^2 - 6\gamma + 1)$. For $0 < \gamma \le 1/3$, $1-3\gamma \ge 0 \implies g(\gamma, x) \ge \gamma > 0$ on $[0, 1]$. For $1/3 < \gamma < 3+2\sqrt{2}$, $\gamma^2 - 6\gamma + 1 < 0 \implies g(\gamma, x) > 0$ everywhere. Conversely, for $\gamma > 3+2\sqrt{2}$, the vertex $x^* = (3\gamma - 1)/(4\gamma) \in (0, 1)$ gives $g(\gamma, x^*) = -(\gamma^2 - 6\gamma + 1)/(8\gamma) < 0$.
+\end{proof}
+
+Both directions of Theorem~\ref{thm:gsl} and the concrete corollaries $\gamma = 1/6, 1/4$ have been formally machine-checked in Lean~4.36.0 (\texttt{lean4\_formal/ContinuousOntology/P4\_DarkEnergyGSL.lean}) with zero \texttt{sorry}s and zero custom axioms. For $\gamma = 1/6$ ($1/4$), $w(\infty) = -5/6$ ($-3/4$), guaranteeing perpetual horizon entropy growth and no future Big Rip.
+
+\section{Comparative Audit of Eight Competing Dark Energy Models}
+\label{sec:micro_arena}
+
+Before running full Boltzmann CMB spectra, we evaluated eight dark energy mechanisms against a uniform 24-constraint arena (\texttt{p4\_dark\_energy\_micro\_audit.py} and \texttt{p4\_cabinet2\_micro\_deepdive.py}): Planck~2018 compressed $(R, \ell_A, \omega_b)$ covariance (3), DESI~DR2 BAO (13), SDSS/BOSS/eBOSS~DR16 RSD $f\sigma_8$ (6) \cite{Alam2021}, DESI~DR1 Full-Shape $\sigma_8 = 0.8121 \pm 0.0053$ (1), and KiDS-Legacy~2025 $S_8 = 0.815 \pm 0.0185$ (1), all anchored to the Planck~2018 primordial amplitude $A_s$.
+
+Two causal-set/unimodular mechanisms fail immediately: (i)~unimodular spontaneous-heating accumulation \cite{Josset2017} at laboratory-safe heating rates produces $|\Delta\rho_{\mathrm{DE}}/\rho_{\mathrm{crit}}| \le 2.37\times 10^{-17}$ per Hubble time; and (ii)~deterministic past 4-volume scaling $\rho_{\mathrm{DE}}\propto V_{\mathrm{past}}^{-1/2}$ tracks $w=0$ in matter domination ($w_0 = -0.336$), strongly ruled out by CMB and BAO. Table~\ref{tab:p4_24pt} and Fig.~\ref{fig:p4} summarize the remaining models.
+
+\begin{table}[t]
+  \centering
+  \caption{24-constraint observational benchmark (\texttt{p4\_dark\_energy\_micro\_audit.py}): Planck~2018 ($3\times 3$) + DESI~DR2 BAO (13) + SDSS/eBOSS RSD (6) + DESI~DR1 FS $\sigma_8$ (1) + KiDS-Legacy~2025 $S_8$ (1).}
+  \label{tab:p4_24pt}
+  \scriptsize
+  \begin{tabular}{lrrrrrrrrrrr}
+    \toprule
+    Model & $k_+$ & $H_0$ & $\Omega_m$ & $\sigma_8$ & $S_8$ & $w_0$ & $z_{\mathrm{cross}}$ & $\chi^2_{22}$ & $\Delta\mathrm{BIC}_{22}$ & $\chi^2_{24}$ & $\Delta\mathrm{BIC}_{24}$ \\
+    \midrule
+    0. Flat $\Lambda$CDM (baseline) & 0 & 68.64 & 0.3007 & 0.7977 & 0.7986 & $-1.000$ & --- & 21.90 & $+0.00$ & 30.10 & $+0.00$ \\
+    Ricci/BD Curvature DE & 1 & 82.00 & 0.2311 & 0.7297 & 0.6405 & $-2.187$ & 0.62 & 1128.55 & $+1109.74$ & 1459.24 & $+1432.33$ \\
+    Li Future-Horizon HDE & 1 & 72.75 & 0.2641 & 0.7938 & 0.7447 & $-1.341$ & 0.64 & 45.64 & $+26.83$ & 72.03 & $+45.11$ \\
+    Maggiore Exact RR \cite{Maggiore2014} & 0 & 71.73 & 0.2786 & 0.8512 & 0.8203 & $-1.154$ & None & 28.02 & $+6.11$ & 82.38 & $+52.29$ \\
+    Comoving $(aH)^{-1}$ & 0 & 67.02 & 0.3162 & 0.7910 & 0.8121 & $-0.870$ & 0.68 & 18.72 & $-3.18$ & 34.63 & $+4.53$ \\
+    Comoving $(aH)^{-2}$ & 0 & 66.06 & 0.3262 & 0.7887 & 0.8224 & $-0.797$ & 0.70 & 17.55 & $-4.35$ & 37.26 & $+7.17$ \\
+    Comoving $(aH)^{-3}$ & 0 & 65.43 & 0.3332 & 0.7879 & 0.8304 & $-0.750$ & 0.72 & 17.32 & $-4.58$ & 38.83 & $+8.74$ \\
+    \textbf{Equipartition P-I ($\gamma=1/6$)} & \textbf{0} & \textbf{68.45} & \textbf{0.3046} & \textbf{0.8138} & \textbf{0.8200} & $\mathbf{-0.935}$ & \textbf{0.32} & \textbf{17.78} & $\mathbf{-4.12}$ & \textbf{17.96} & $\mathbf{-12.14}$ \\
+    \textbf{Equipartition P-I ($\gamma=1/4$)} & \textbf{0} & \textbf{68.35} & \textbf{0.3065} & \textbf{0.8206} & \textbf{0.8294} & $\mathbf{-0.904}$ & \textbf{0.34} & \textbf{17.09} & $\mathbf{-4.81}$ & \textbf{20.26} & $\mathbf{-9.84}$ \\
+    Equipartition P-I (free $\gamma$) & 1 & 68.31 & 0.3073 & 0.8231 & 0.8330 & $-0.891$ & 0.34 & 17.02 & $-1.79$ & 22.25 & $-4.67$ \\
+    Interacting P-II (IDE) & 1 & 69.25 & 0.2970 & 0.8122 & 0.8081 & N/A & N/A & 19.93 & $+1.12$ & 20.07 & $-6.85$ \\
+    Benchmark: CPL ($w_0,w_a$) & 2 & 64.00 & 0.3511 & 0.7932 & 0.8581 & $-0.449$ & 0.50 & 13.93 & $-1.80$ & 32.09 & $+8.36$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p4_dark_energy_verdict.png}
+  \caption{24-constraint dark energy model comparison (\texttt{p4\_dark\_energy\_micro\_audit.py}): (a)~Effective $w(z)$ trajectories contrasting late crossing at $z\approx 0.32\text{--}0.34$ (P-I) vs.\ premature $q=0$ crossing at $z\approx 0.70$ and pure-phantom Maggiore RR; (b)~$(H_0, \sigma_8)$ plane illustrating why premature crossing and CPL miss DESI~DR1 FS $\sigma_8$; (c)~22-pt vs.\ 24-pt $\Delta\mathrm{BIC}$; (d)~Exact horizon GSL curves $1 + w_{\mathrm{tot}}(\Omega_m)$ up to $\gamma_{\max} = 3 + 2\sqrt{2}$.}
+  \label{fig:p4}
+\end{figure}
+
+Table~\ref{tab:p4_24pt} exposes a general \emph{Pure-Geometry Obstruction}: in flat FLRW, every local metric-curvature scalar built from $(H, \dot{H}, R)$ reduces to a function of the deceleration parameter $q(z)$, whose zero-crossing occurs at $z_{q=0} = 0.709$, separated by $\Delta z = 0.382$ from matter--dark-energy equality $z_{\mathrm{eq}} = 0.328$. Consequently, all geometric comoving-horizon laws $\rho_{\mathrm{DE}} \propto (aH)^{-p}$ ($p \in \{1/2, 1, 2, 3\}$; $\Delta\mathrm{BIC}_{24} = +2.31$ to $+8.74$) cross prematurely, depressing $H_0$ and $\sigma_8$. Similarly, Maggiore--Mancarella nonlocal RR gravity \cite{Maggiore2014} remains purely phantom ($\sigma_8 = 0.8512$, $+7.4\sigma$), and a 2,000-trajectory Monte Carlo audit of stochastic Everpresent~$\Lambda$ \cite{Ahmed2004Sorkin,Zwane2018} yields $0.00\%$ joint survival of early CMB bounds and today's $\Omega_{\mathrm{DE},0} \in [0.65, 0.74]$. Because $\Omega_m - \Omega_{\mathrm{DE}} = -16\pi G T^{(m)\mu}{}_\mu/(3H^2) - 1$, coupling to the matter stress-energy trace is structurally required.
+
+\section{Pure-Forward Covariant Nonlocal Matter-Trace Dynamics}
+\label{sec:nonlocal}
+
+To avoid inverse background reconstruction and test strictly forward-causal dynamical equations driven by the retarded propagator $K_R = -\Box_R^{-1}$ \cite{Johnston2009}, we integrate three zero-extra-parameter matter-trace ODEs from retarded initial conditions $W = W' = 0$ at $a_{\mathrm{ini}} = 10^{-5}$ (\texttt{boss2\_johnston\_trace\_nonlocal\_audit.py}, Fig.~\ref{fig:boss2}):
+\begin{enumerate}
+  \item \emph{Massless pure matter-trace model \textbf{NL-1} ($W = -\Box_R^{-1}[\frac{8\pi G}{3}(-T^{(m)})]$, $\rho_{\mathrm{DE}} \propto W$):} Unlike $R\Box_R^{-2}R$ \cite{Maggiore2014}, sourcing $\Box_R^{-1}$ solely by $-T^{(m)}$ switches off during radiation domination and yields $H_0 = 69.27$, $\sigma_8 = 0.8128$, and $\Delta\mathrm{BIC}_{24} = -9.40$ on the 24-point arena without supernovae, though $w_0 = -1.020$ remains mildly phantom.
+  \item \emph{Screened differential memory \textbf{NL-2} and \textbf{NL-3} ($\Psi'' + (3+H'/H)\Psi' + \mu_H^2\Psi = \Omega_m - \Omega_{\mathrm{DE}}$, $d\ln\rho_{\mathrm{DE}}/d\ln a = 3\gamma\mu_H^2\Psi$ with $\gamma = 1/6$):} Slow horizon relaxation is quantitatively excluded---massless \textbf{NL-2} ($\mu_H=0$: $\Delta\mathrm{BIC}_{24} = +17.82$) and under-screened \textbf{NL-3} ($\mu_H = 1, 2, 3, 4 \implies \Delta\mathrm{BIC}_{24} = +103.05, +59.09, +23.65, +4.07$) retain excessive matter-era lag. Above the fast-Markov threshold $m_H = \mu_H H \gtrsim 6H$ ($\tau_{\mathrm{eq}} \lesssim 0.17 H^{-1}$), smooth phantom crossing is restored ($z_{\mathrm{cross}} = 0.24\text{--}0.31$) and $\Delta\mathrm{BIC}_{24}$ drops to $-8.58$ ($\mu_H = 6$), $-11.55$ ($\mu_H = 10$), and $-11.94$ ($\mu_H = 15$), converging smoothly to Markov P-I ($-12.14$).
+  \item \emph{Solar-System safety:} Because static nonlocal perturbations scale as $|\delta G/G| \propto (r/L_H)^2$, at Saturn ($9.5\,\mathrm{AU}$) \textbf{NL-1} gives $|\delta G/G| = 8.48\times 10^{-30}$ and \textbf{NL-3} ($\mu_H = 6$) gives $6.87\times 10^{-28}$, clearing Cassini by 22--24 orders of magnitude without fine-tuning.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{boss2_johnston_trace_verdict.png}
+  \caption{Pure-forward nonlocal matter-trace dynamics (\texttt{boss2\_johnston\_trace\_nonlocal\_audit.py}): (a)~Effective $w_{\mathrm{eff}}(z)$ across NL-1, NL-2, and NL-3; (b)~$\Delta\mathrm{BIC}_{24}(\mu_H)$ and $z_{\mathrm{cross}}(\mu_H)$ establishing the fast-equilibration bound $m_H \gtrsim 6H$; (c)~$(H_0, \sigma_8)$ plane; (d)~Solar-System Cassini safety margin.}
+  \label{fig:boss2}
+\end{figure}
+
+\section{Full-Boltzmann \texttt{CAMB 2.0.5} CMB and Full-Covariance Supernovae Confrontation}
+\label{sec:full_boltzmann}
+
+\subsection{Datasets, Likelihood Calibration, and Methodological Transparency}
+
+We evolve background and linear perturbations using official \texttt{CAMB 2.0.5} \cite{Lewis2000CAMB} with \texttt{DarkEnergyPPF} (\texttt{p3\_full\_cmb\_sn\_mcmc.py} and \texttt{p8\_nonlocal\_johnston\_camb\_fullspec\_audit.py}) against:
+\begin{enumerate}
+  \item \textbf{Planck 2018 PR3 CMB (243 bins):} Low-$\ell$ TT ($\ell = 2\text{--}29$, 28 points), official binned high-$\ell$ TT (83 bins), TE (66 bins), and EE (66 bins), plus the Planck lowE prior $\tau = 0.0544 \pm 0.0073$.
+  \item \textbf{Planck PR4 (NPIPE) Lensing (9 bins):} Conservative bandpowers ($8 \le L \le 400$) evaluated with the official 9 window functions and full $9\times 9$ CMB-marginalized covariance \cite{Carron2022PR4}.
+  \item \textbf{BAO and RSD (19 points):} All 13 DESI~DR2 BAO points with exact $2\times 2$ $(D_M/r_d, D_H/r_d)$ correlations \cite{DESI2025DR2} and 6 SDSS/BOSS/eBOSS~DR16 consensus $f\sigma_8$ measurements \cite{Alam2021}.
+  \item \textbf{Dual Full-Covariance Type Ia Supernovae:} Independently evaluated on (a)~\textbf{Pantheon+} \cite{Brout2022Pantheon} ($1{,}590$ SNe~Ia at $z_{\mathrm{HD}}>0.01$, exact $1590\times 1590$ STAT+SYS covariance, analytic $M_B$ marginalization; $1{,}861$ total data points) and (b)~\textbf{DES-Dovekie} \cite{Popovic2025Dovekie} ($1{,}820$ recalibrated SNe~Ia, exact $1820\times 1820$ STAT+SYS inverse covariance; $2{,}091$ total data points).
+\end{enumerate}
+
+\emph{Transparency note on Planck high-$\ell$ likelihood:} PR4 lensing, DESI~DR2, Pantheon+, and DES-Dovekie all incorporate exact full covariance matrices, whereas high-$\ell$ Planck TT/TE/EE and low-$\ell$ TT use official binned diagonal uncertainties without foreground nuisance marginalization. As an end-to-end calibration check, our 8-parameter CPL fit on the Pantheon+ suite yields $w_0 = -0.845, w_a = -0.622$, reproducing the official DESI~DR2 Table~V full-\texttt{Plik} result ($w_0 = -0.838 \pm 0.055$, $w_a = -0.62^{+0.22}_{-0.19}$) to $0.13\sigma$ and $0.01\sigma$. Nevertheless, a dedicated Linux \texttt{Cobaya} MCMC run with full-covariance \texttt{Plik}/\texttt{HiLLiPoP} foreground nuisance parameters remains essential before final cosmological parameter claims, and we supply the verified \texttt{Cobaya} interface in Sec.~\ref{sec:discussion}.
+
+\subsection{Full-Boltzmann Results for Markov Equipartition and Pure-Forward Nonlocal NL-3}
+
+\begin{table}[t]
+  \centering
+  \caption{Full-Boltzmann \texttt{CAMB 2.0.5} (\texttt{DarkEnergyPPF}) fits on the $1{,}861$-point Pantheon+ and $2{,}091$-point DES-Dovekie suites (\texttt{p3\_full\_cmb\_sn\_mcmc.py} and \texttt{p8\_nonlocal\_johnston\_camb\_fullspec\_audit.py}).}
+  \label{tab:p3_camb}
+  \scriptsize
+  \begin{tabular}{lrrrrrrrrrrrr}
+    \toprule
+    Model & $H_0$ & $\Omega_m$ & $\sigma_8$ & $S_8$ & CMB(252) & L(9) & ISW(28) & BAO & RSD & SN & $\Delta\chi^2$ & $\Delta\mathrm{BIC}$ \\
+    \midrule
+    \multicolumn{13}{l}{\textit{Suite 1: Planck (252) + DESI DR2 (13) + RSD (6) + Pantheon+ (1,590) = 1,861 points}} \\
+    0. Flat $\Lambda$CDM (0 extra) & 68.27 & 0.3023 & 0.8121 & 0.8152 & 262.73 & 8.30 & 19.51 & 13.57 & 6.20 & 1405.59 & $+0.00$ & $+0.00$ \\
+    \textbf{1. P-I (0 extra, $\gamma=1/6$)} & 68.20 & 0.3047 & 0.8181 & 0.8244 & \textbf{257.68} & \textbf{8.28} & 19.75 & \textbf{11.37} & \textbf{6.02} & \textbf{1403.48} & $\mathbf{-9.54}$ & $\mathbf{-9.54}$ \\
+    \textbf{2. P-I (0 extra, $\gamma=1/4$)} & 68.06 & 0.3072 & 0.8171 & 0.8268 & \textbf{256.39} & \textbf{8.31} & 19.73 & \textbf{11.66} & \textbf{6.00} & \textbf{1402.95} & $\mathbf{-11.07}$ & $\mathbf{-11.07}$ \\
+    \textbf{3. NL-3 (0 extra, $\mu_H=10$)} & 68.19 & 0.3049 & 0.8178 & 0.8244 & \textbf{257.56} & \textbf{8.31} & 19.75 & \textbf{11.42} & \textbf{6.02} & \textbf{1403.54} & $\mathbf{-9.30}$ & $\mathbf{-9.30}$ \\
+    4. NL-1 (0 extra, massless) & 68.72 & 0.2995 & 0.8194 & 0.8187 & 261.20 & 8.39 & 19.45 & 12.15 & 6.00 & 1409.00 & $+0.30$ & $+0.30$ \\
+    5. P-I (1 extra, $\gamma=+0.329$) & 68.07 & 0.3073 & 0.8221 & 0.8319 & 255.29 & 8.78 & 19.96 & 11.54 & 5.92 & 1402.97 & $\mathbf{-12.36}$ & $\mathbf{-4.83}$ \\
+    6. CPL ($-0.845, -0.622$) & 67.82 & 0.3092 & 0.8187 & 0.8312 & 255.68 & 8.61 & 19.91 & 11.23 & 5.97 & 1403.07 & $-12.13$ & $+2.93$ \\
+    \midrule
+    \multicolumn{13}{l}{\textit{Suite 2: Planck (252) + DESI DR2 (13) + RSD (6) + DES-Dovekie (1,820) = 2,091 points}} \\
+    0. Flat $\Lambda$CDM (0 extra) & 68.23 & 0.3028 & 0.8120 & 0.8158 & 262.32 & 8.30 & 19.52 & 14.01 & 6.20 & 1634.77 & $+0.00$ & $+0.00$ \\
+    \textbf{1. P-I (0 extra, $\gamma=1/6$)} & 68.18 & 0.3049 & 0.8182 & 0.8248 & \textbf{257.55} & \textbf{8.30} & 19.77 & \textbf{11.49} & \textbf{6.02} & \textbf{1631.62} & $\mathbf{-10.61}$ & $\mathbf{-10.61}$ \\
+    \textbf{2. P-I (0 extra, $\gamma=1/4$)} & 68.05 & 0.3072 & 0.8171 & 0.8269 & \textbf{256.36} & \textbf{8.32} & 19.74 & \textbf{11.69} & \textbf{6.00} & \textbf{1630.45} & $\mathbf{-12.78}$ & $\mathbf{-12.78}$ \\
+    \textbf{3. NL-3 (0 extra, $\mu_H=10$)} & 68.16 & 0.3052 & 0.8179 & 0.8250 & \textbf{257.28} & \textbf{8.32} & 19.76 & \textbf{11.55} & \textbf{6.02} & \textbf{1631.86} & $\mathbf{-10.28}$ & $\mathbf{-10.28}$ \\
+    4. NL-1 (0 extra, massless) & 68.68 & 0.3001 & 0.8195 & 0.8196 & 261.02 & 8.40 & 19.46 & 12.48 & 6.00 & 1639.17 & $+1.37$ & $+1.37$ \\
+    5. P-I (1 extra, $\gamma=+0.380$) & 68.00 & 0.3083 & 0.8229 & 0.8342 & 254.84 & 8.98 & 20.02 & 11.96 & 5.91 & 1629.66 & $\mathbf{-14.93}$ & $\mathbf{-7.28}$ \\
+    6. CPL ($-0.811, -0.742$) & 67.62 & 0.3114 & 0.8183 & 0.8336 & 255.29 & 8.78 & 19.97 & 11.13 & 5.94 & 1629.27 & $-15.67$ & $-0.38$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p3_full_cmb_sn_verdict.png}
+  \caption{Full-Boltzmann \texttt{CAMB 2.0.5} and \texttt{emcee} MCMC results (\texttt{p3\_full\_cmb\_sn\_mcmc.py}): (a)~High-$\ell$ TT residuals within $\pm 0.15\sigma$ of $\Lambda$CDM while improving $\chi^2_{\mathrm{CMB}}$ by $-5.05$ to $-6.34$; (b)~Planck~PR4 lensing bandpowers ($\chi^2_L = 8.28\text{--}8.31/9$); (c)~Pantheon+ and DES-Dovekie Hubble-diagram residuals; (d)~5,000-sample \texttt{emcee} 68\%/95\% posteriors excluding $\gamma=0$ at $2.63\sigma$ (Pantheon+) and $2.91\sigma$ (DES-Dovekie).}
+  \label{fig:p3}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{p8_nonlocal_johnston_camb_verdict.png}
+  \caption{Full-Boltzmann \texttt{CAMB 2.0.5} confrontation of pure-forward nonlocal models (\texttt{p8\_nonlocal\_johnston\_camb\_fullspec\_audit.py}): (a)~Zero-extra-parameter $\Delta\mathrm{BIC}$ on Pantheon+ and DES-Dovekie showing full SNe eliminate massless NL-1 while fast-Markov NL-3 ($\mu_H=6,10$) strongly outperforms $\Lambda$CDM; (b)~Four-probe $\Delta\chi^2$ breakdown on DES-Dovekie; (c)~High-$\ell$ Planck TT residuals within $\pm 0.15\sigma$; (d)~Predicted $z=0$ linear matter power spectrum shift $\Delta P_m(k)/P_m^{\Lambda\mathrm{CDM}}(k)$ for Euclid and Roman.}
+  \label{fig:p8_nl_camb}
+\end{figure}
+
+Table~\ref{tab:p3_camb} and Figs.~\ref{fig:p3}--\ref{fig:p8_nl_camb} yield four main empirical conclusions:
+\begin{enumerate}
+  \item \emph{Simultaneous four-probe improvement:} Zero-extra-parameter Markov P-I ($\gamma=1/6, 1/4$) and pure-forward nonlocal \textbf{NL-3} ($\mu_H=10, \gamma=1/6$; $\mu_H=6$ gives $\Delta\mathrm{BIC} = -7.92 / -8.50$) improve CMB, BAO, RSD, and supernovae simultaneously, achieving $\Delta\mathrm{BIC} = -9.30$ to $-12.78$ while preserving acoustic peaks within $\pm 0.15\sigma$, PR4 lensing ($\chi^2_L = 8.28\text{--}8.32/9$), and low-$\ell$ ISW ($\le 6.2\,\mu\mathrm{K}^2$). Physically, absorbing DESI's low-$z$ BAO shift allows $\Omega_m$ to relax from $0.3023$ back toward Planck's preferred value ($0.3047\text{--}0.3072$).
+  \item \emph{Full-covariance supernovae rule out pure-phantom NL-1:} Although massless \textbf{NL-1} scored $\Delta\mathrm{BIC}_{24} = -9.40$ without supernovae, Pantheon+ ($+3.41$ SN penalty) and DES-Dovekie ($+4.40$ SN penalty) shift it to $\Delta\mathrm{BIC} = +0.30$ and $+1.37$, demonstrating directly that late-time crossing into $w_0 > -1$ is required by Type~Ia supernovae.
+  \item \emph{Deterministic \texttt{emcee} MCMC posteriors (20 walkers $\times$ 360 steps, 5,000 post-burn-in samples):} Pantheon+ yields $\gamma = +0.315^{+0.120}_{-0.126}$ ($2.63\sigma$ from $\Lambda$CDM, $P(\gamma>0)=99.82\%$, $H_0 = 68.27^{+0.27}_{-0.28}$); DES-Dovekie yields $\gamma = +0.350^{+0.124}_{-0.122}$ ($2.91\sigma$ from $\Lambda$CDM, $P(\gamma>0)=99.90\%$, $H_0 = 68.22^{+0.27}_{-0.25}$).
+  \item \emph{Structure-growth consistency and Euclid/Roman signature:} Zero-parameter $\gamma = 1/6$ and \textbf{NL-3} predict $\sigma_8 \approx 0.818$, $S_8 \approx 0.824\text{--}0.825$, and a $1\text{--}2\%$ shift in the $z=0$ linear matter power spectrum $P_m(k)$ relative to $\Lambda$CDM (Fig.~\ref{fig:p8_nl_camb}d).
+\end{enumerate}
+
+\section{Falsification Criteria, Limitations, and \texttt{Cobaya} Verification Interface}
+\label{sec:discussion}
+
+The horizon-equipartition nonlocal model commits to sharp, falsifiable observational targets for 2026--2030 surveys (DESI~DR3, Euclid, Roman, and gravitational-wave standard sirens):
+\begin{itemize}
+  \item \emph{Equation-of-state crossing:} $w_{\mathrm{eff}}(z)$ must cross $-1$ near matter--dark-energy equality ($z_{\mathrm{cross}} \approx 0.30\text{--}0.34$) with $w_0 \approx -0.90$ to $-0.94$ and zero lensing/ISW anomaly. Confirming $w \equiv -1$, or confirming $z_{\mathrm{cross}} > 0.55$ with $w_0 > -0.75$, falsifies this law.
+  \item \emph{Hubble-constant stance:} All full-Boltzmann fits remain tightly anchored at $H_0 \approx 68.05\text{--}68.27\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\sim 4.6\text{--}4.8\sigma$ below SH0ES). No early-dark-energy patch is added; a $>5\sigma$ standard-siren measurement of $H_0 > 72$ would directly falsify the model.
+\end{itemize}
+
+Two key limitations remain explicitly open and define the immediate next steps:
+\begin{enumerate}
+  \item \emph{Full-foreground Planck \texttt{Cobaya} MCMC verification:} To replace the diagonal binned high-$\ell$ Planck likelihood with full off-diagonal covariances and foreground nuisance marginalization (\texttt{planck\_2018\_highl\_plik.TTTEEE} and PR4 \texttt{HiLLiPoP}), our companion repository provides the standalone \texttt{CAMB 2.0.5} driver \texttt{interfaces/nl3\_camb\_theory.py} (pre-flight verified: $w_0 = -0.9371$, $z_{\mathrm{cross}} = 0.305$, $r_{\mathrm{drag}} = 147.23\,\mathrm{Mpc}$, $\sigma_8 = 0.8156$, TT first acoustic peak $5758.2\,\mu\mathrm{K}^2$) together with the drop-in Linux MPI configuration \texttt{interfaces/cobaya\_nl3\_plik\_hillipop.yaml}.
+  \item \emph{Microscopic derivation of the screening scale $m_H$:} While observational data bound the retarded horizon relaxation rate to $m_H \gtrsim 6H$, deriving $m_H$ from a complete covariant microscopic action remains an open theoretical problem.
+\end{enumerate}
+
+\section*{Acknowledgments and Code Availability}
+AI tools were used to assist with Python numerical scripting, Boltzmann pipeline verification, and Lean~4 proof engineering; all equations, numerical integrations, datasets, and formal proofs were executed and verified locally by the author with deterministic seeds. Complete reproducible code, public data loaders, Lean~4 formal proofs (\texttt{P4\_DarkEnergyGSL.lean}), and Linux \texttt{Cobaya} interfaces are openly archived at Zenodo (\url{https://doi.org/10.5281/zenodo.24627025}) and GitHub (\url{https://github.com/tenabuy-bot/ContinuousOntology}).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

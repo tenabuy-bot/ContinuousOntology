@@ -1,0 +1,31 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["1e19775dac147cc8.olean"],
+  "m": false,
+  "i": "cea85c3a622e2506.ilean",
+  "c": "6f814738615e9bed.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean c:\\Users\\lenovo\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\ContinuousOntology\\P20_LocalTomography.lean -o D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean\\ContinuousOntology\\P20_LocalTomography.olean -i D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean\\ContinuousOntology\\P20_LocalTomography.ilean -c D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\ir\\ContinuousOntology\\P20_LocalTomography.c --setup D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\ir\\ContinuousOntology\\P20_LocalTomography.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["ContinuousOntology/ContinuousOntology:extraDep",
+     [["@ContinuousOntology:extraDep", "00000000000006bb"]]],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\ContinuousOntology\\P20_LocalTomography.lean",
+   "258393423d8f9d1b"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: ContinuousOntology.P20_LocalTomography", "653e0150eb9d55ec"],
+  ["Package.id?: (some ContinuousOntology)", "f89c5bab5540cbdb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "961fec2450dda2ca"}

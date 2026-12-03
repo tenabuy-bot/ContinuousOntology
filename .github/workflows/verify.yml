@@ -1,0 +1,144 @@
+name: Continuous Ontology CI — Lean 4 Proofs, Core Numerical Regression & Manuscript Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  lean4-formal-verification:
+    name: Lean 4.36.0 Zero-Sorry Formal Verification (>=33 #print axioms)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Cache Lean 4 build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean4_formal/.lake
+          key: lean4-${{ hashFiles('lean4_formal/lean-toolchain', 'lean4_formal/lakefile.toml') }}
+
+      - name: Build lean4_formal and audit #print axioms (zero sorryAx)
+        working-directory: lean4_formal
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee lake_build.log
+          if grep -q "sorryAx" lake_build.log; then
+            echo "ERROR: sorryAx detected in the Lean 4 formal proofs!"
+            exit 1
+          fi
+          COUNT=$(grep -c "depends on axioms\|does not depend on any axioms" lake_build.log || true)
+          echo "Verified Lean 4 #print axioms count: $COUNT"
+          test "$COUNT" -ge 33
+
+      - name: Compile interfaces/MathlibRealBridge_Spec.lean inside the project toolchain
+        working-directory: lean4_formal
+        run: |
+          set -euo pipefail
+          lake env lean ../interfaces/MathlibRealBridge_Spec.lean 2>&1 | tee mathlib_spec.log
+          if grep -q "sorryAx" mathlib_spec.log; then
+            echo "ERROR: sorryAx detected in MathlibRealBridge_Spec.lean!"
+            exit 1
+          fi
+          grep -q "complex_beta_two_zero_defect" mathlib_spec.log
+
+  python-core-regression:
+    name: Fast Python Core Numerical Regression + CAMB 2.0.5 Interface Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install elan (needed by the P22 Lean interface check inside the scripts)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain $(cat lean4_formal/lean-toolchain)
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Install scientific Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy matplotlib camb pyyaml
+
+      - name: Run fast core physics regression suite (scripts/, ~90-150 s)
+        working-directory: scripts
+        env:
+          PYTHONIOENCODING: utf-8
+          MPLBACKEND: Agg
+        run: |
+          set -euo pipefail
+          for script in \
+            audit_v1_redteam.py \
+            boss1_lefschetz_thimble_eta_audit.py \
+            p2_cq_jump_derivation.py \
+            p4_cabinet2_trace_action_audit.py \
+            p10_strongfield_bh_cq_evaporation_audit.py \
+            p12_cauchy_horizon_mass_inflation_audit.py \
+            p14_dark_matter_endogenous_audit.py \
+            p16_parity_strong_cp_nedm_audit.py \
+            p19_ass5_bh_ringdown_echoes_audit.py \
+            p20_complex_hilbert_born_axioms_audit.py \
+            p21_flavor_hierarchy_ng3_audit.py \
+            p22_exascale_engineering_frontier_audit.py \
+            p23_causal_potential_coherence_eotwash_audit.py; do
+            echo "=== Running $script ==="
+            python "$script"
+          done
+
+      - name: Verify Cobaya/CAMB production interface pre-flight
+        env:
+          PYTHONIOENCODING: utf-8
+          MPLBACKEND: Agg
+        run: python interfaces/verify_cobaya_setup.py
+
+  manuscript-integrity-audit:
+    name: LaTeX, BibTeX & Figure Cross-Reference Integrity Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Audit BibTeX keys, figure files, and LaTeX environments
+        run: |
+          python - << 'EOF'
+          import os, re, glob
+          bib = open("papers/references.bib", encoding="utf-8").read()
+          keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
+          assert len(keys) == len(set(keys)), "Duplicate BibTeX keys found!"
+          key_set = set(keys)
+          tex_files = sorted(glob.glob("papers/*.tex"))
+          assert len(tex_files) >= 3, "No LaTeX files found in papers/"
+          for path in tex_files:
+              txt = open(path, encoding="utf-8").read()
+              cites = [k.strip() for grp in re.findall(r"\\cite\{([^}]+)\}", txt) for k in grp.split(",")]
+              missing_c = [k for k in cites if k not in key_set]
+              figs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", txt)
+              missing_f = [f for f in figs if not (os.path.exists(f) or os.path.exists(os.path.join("figures", f)))]
+              begins = re.findall(r"\\begin\{([^}]+)\}", txt)
+              ends = re.findall(r"\\end\{([^}]+)\}", txt)
+              assert not missing_c, f"{path} missing cites: {missing_c}"
+              assert not missing_f, f"{path} missing figs: {missing_f}"
+              assert len(begins) == len(ends), f"{path} unbalanced envs: {len(begins)} vs {len(ends)}"
+              print(f"OK: {path} ({len(set(cites))} cites, {len(figs)} figs, {len(begins)} envs)")
+          print(f"ALL {len(tex_files)} manuscripts & {len(keys)} BibTeX entries passed!")
+          EOF

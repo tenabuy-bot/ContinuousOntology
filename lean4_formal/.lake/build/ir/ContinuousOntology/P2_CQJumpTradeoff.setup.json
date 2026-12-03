@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "ContinuousOntology",
+ "options": {},
+ "name": "ContinuousOntology.P2_CQJumpTradeoff",
+ "isModule": false,
+ "importArts":
+ {"ContinuousOntology.OrderedField":
+  [["D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean\\ContinuousOntology\\OrderedField.olean"]]},
+ "dynlibs": []}

@@ -1,0 +1,160 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["636337d3bccc2522.olean"],
+  "m": false,
+  "i": "fbb209e107f54185.ilean",
+  "c": "7fcfaf9680661972.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean c:\\Users\\lenovo\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\ContinuousOntology.lean -o D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean\\ContinuousOntology.olean -i D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\lib\\lean\\ContinuousOntology.ilean -c D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\ir\\ContinuousOntology.c --setup D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\.lake\\build\\ir\\ContinuousOntology.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "ContinuousOntology.lean:20:0: 'ContinuousOntology.CausalSet.no_3cycle' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:21:0: 'ContinuousOntology.GrowthStep.new_event_not_in_old_past' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:22:0: 'ContinuousOntology.lorentz_cannot_embed_sm' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:23:0: 'ContinuousOntology.P1.ass5_all_four_moments_vanish' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:24:0: 'ContinuousOntology.P1.p1_uv_plateau_enhancement' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:25:0: 'ContinuousOntology.P1.p1_composite_propagator_pos_and_soft' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:26:0: 'ContinuousOntology.P2.p2_nonperturbative_jump_tradeoff' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:27:0: 'ContinuousOntology.P2.p2_weak_jump_ridge_min' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:28:0: 'ContinuousOntology.P2.p2_mode_amgm_kernel_lock' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:29:0: 'ContinuousOntology.P4.p4_gsl_sufficient' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:30:0: 'ContinuousOntology.P4.p4_gsl_sharp_violation' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:31:0: 'ContinuousOntology.P4.p4_gsl_gamma_one_sixth' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:32:0: 'ContinuousOntology.P4.p4_gsl_gamma_one_fourth' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:33:0: 'ContinuousOntology.P5.p5_sm_hypercharge_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:34:0: 'ContinuousOntology.P5.p5_witten_odd_color' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:35:0: 'ContinuousOntology.P5.p5_dai_freed_z16' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:36:0: 'ContinuousOntology.P5.p5_ckm_cp_threshold' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:37:0: 'ContinuousOntology.P5.p5_qcd_af_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:38:0: 'ContinuousOntology.P5.p5_connes_32d_minimality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:39:0: 'ContinuousOntology.P5.p5_dai_freed_min_n4' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:40:0: 'ContinuousOntology.P5.p11_ps_2bidoublet_ng_le_4' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:41:0: 'ContinuousOntology.P5.p11_pure_qft_ng_window_3_or_4' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:42:0: 'ContinuousOntology.P20.p20_local_tomography_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:43:0: 'ContinuousOntology.P20.p20_local_tomography_iff_zero_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:44:0: 'ContinuousOntology.P20.p20_real_qm_fails_tomography' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:45:0: 'ContinuousOntology.P20.p20_quaternion_qm_fails_tomography' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:46:0: 'ContinuousOntology.P20.p20_complex_qubit_bloch_dim_three' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:47:0: 'ContinuousOntology.P23.p23_chain_concat_superadditive' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:48:0: 'ContinuousOntology.P23.p23_longest_chain_strict_mono' does not depend on any axioms",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:49:0: 'ContinuousOntology.P23.p23_shortest_chain_fails_proper_time' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:50:0: 'ContinuousOntology.P23.p23_gravitational_decoherence_irremovable' depends on axioms: [propext]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:51:0: 'ContinuousOntology.Models.finChainGrow' depends on axioms: [propext, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "ContinuousOntology.lean:52:0: 'ContinuousOntology.Models.p4_gsl_concrete_exactRat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["ContinuousOntology/ContinuousOntology:extraDep",
+     [["@ContinuousOntology:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["ContinuousOntology.OrderedField transitive imports (legacy)",
+       "00000000000006bb"],
+      ["ContinuousOntology.OrderedField:importAllArts", "2d316e31c4512cbd"],
+      ["ContinuousOntology.Axioms transitive imports (legacy)",
+       "00000000000006bb"],
+      ["ContinuousOntology.Axioms:importAllArts", "c865997156f5d2b2"],
+      ["ContinuousOntology.P1_BDOperator transitive imports (legacy)",
+       "b98a7c3dd9bce923"],
+      ["ContinuousOntology.P1_BDOperator:importAllArts", "89353ee07c6761d4"],
+      ["ContinuousOntology.P2_CQJumpTradeoff transitive imports (legacy)",
+       "b98a7c3dd9bce923"],
+      ["ContinuousOntology.P2_CQJumpTradeoff:importAllArts",
+       "c79c42498c1c419b"],
+      ["ContinuousOntology.P4_DarkEnergyGSL transitive imports (legacy)",
+       "b98a7c3dd9bce923"],
+      ["ContinuousOntology.P4_DarkEnergyGSL:importAllArts", "18b7225536eea951"],
+      ["ContinuousOntology.P5_Anomalies transitive imports (legacy)",
+       "b98a7c3dd9bce923"],
+      ["ContinuousOntology.P5_Anomalies:importAllArts", "c83de1d7f99519a2"],
+      ["ContinuousOntology.P20_LocalTomography transitive imports (legacy)",
+       "00000000000006bb"],
+      ["ContinuousOntology.P20_LocalTomography:importAllArts",
+       "941cdac9d702d411"],
+      ["ContinuousOntology.P23_CausalPotentialCoherence transitive imports (legacy)",
+       "f54c7e7af8a819a5"],
+      ["ContinuousOntology.P23_CausalPotentialCoherence:importAllArts",
+       "f04feeedc37d2e07"],
+      ["ContinuousOntology.Models transitive imports (legacy)",
+       "fadba4ee88a3d828"],
+      ["ContinuousOntology.Models:importAllArts", "a8b93f607bc40874"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["D:\\ZhiyouFormal\\06投稿\\_sim\\repo\\lean4_formal\\ContinuousOntology.lean",
+   "514bf73da77c30ea"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: ContinuousOntology", "dfcb6a11448a5317"],
+  ["Package.id?: (some ContinuousOntology)", "f89c5bab5540cbdb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "d6d026fda825809e"}

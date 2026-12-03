@@ -1,20 +1,26 @@
-# Continuous Ontology Causal-Growth Framework — Official v3.0 Release (P1–P22 Full-Universe Edition)
+> **Repository state (2026-12-03).** This tree includes the P23 module and the submission/CI kit
+> (Lean 134 theorems / 33 kernel audits), which are **not yet in the archived Zenodo release**.
+> The archived version of record is **v3.0**: https://doi.org/10.5281/zenodo.24627025 .
+> `SHA256SUMS.txt` in this repository is regenerated for the repository tree; the archive's own
+> manifest travels inside the Zenodo zip.
+
+# Continuous Ontology Causal-Growth Framework — Official v3.1 Release (P1–P23 Full-Universe + Purified Potential Edition)
 
 **Author:** Wei Xiong (熊巍)  
 **Release Date:** 2026-12-02  
-**Live Machine Verification:** **37/37 PASS** (`1112.6s` total wall time: 36 Python audit scripts + 35 publication-grade figures + 3 live-verified production engineering interfaces + Lean 4.36.0 with **29 `#print axioms`** and **zero `sorryAx`**)
+**Live Machine Verification:** **38/38 PASS** (`1513.8s` total wall time: 37 Python audit scripts + 36 publication-grade figures + 3 live-verified production engineering interfaces + Lean 4.36.0 with **33 `#print axioms`** and **zero `sorryAx`**)
 
-## Highlights of v3.0 (P14–P22 + Six-Pillar Convergence)
-- **P14 (Endogenous Dark Matter):** Eliminates ASS5 extremal PBH remnants (`f_PBH <= 1.20%`) and Connes singlet `sigma` (`tau = 7.16e-32 s`); uniquely confirms Pati–Salam gauge UV freeze-in of `nu_R1` (`Omega h^2 = 0.1200`, `M_1 >= 13.6 keV`, `sum m_nu ~ 0.059 eV`).
-- **P15 (Minimal 2RHN Thermal Leptogenesis):** Reproduces NuFIT 2024 to `4.16e-17 eV`; hits Planck `eta_B = 6.1200e-10` with `0.00%` initial-abundance sensitivity.
-- **P16 (Axion-Free Strong CP via Generalized Parity `P`):** Locks `theta_tree = 6.66e-16`, vanishes all 5 Hisano 1L/2L traces (`<= 9.82e-14`), closes 2-loop unification to `0.00%` across `P-Sym-A/B/C`, and predicts `|d_n| = 5.16e-27 e cm` directly inside PSI n2EDM / ORNL SNS reach.
-- **P17 (Endogenous `(sigma, h)` Inflation & Six-Pillar Convergence):** Cures Higgs-inflation unitarity (`Lambda_U = 9.53e17 GeV`), hits Planck `n_s = 0.96490` (`0.00 sigma`), eliminates P6 CKN B-mode Branch 2 (`>147x`), and uncovers 6-pillar convergence at `P-Sym-A` (`M_R = 10^13.63 GeV`, `T_RH = 9.29e10 GeV`).
-- **P18–P20 (Quantum Chaos, Zero-Echo Lock 5 & Quantum Axioms):** `N_M = 12` SYK4 respects the MSS bound while collapsing quantum coherent size `k_coh: 3.00 -> 1.06`; universal ASS5 ceiling `lambda_max = 4.29e11 s^-1`; 1+1D Regge–Wheeler PDE establishes astrophysical zero-echo Lock 5 (`69,668x` contrast) and 168 GHz UHFGW soliton echoes; Lean 4 machine-proves `C^N` local-tomography uniqueness (`P20_LocalTomography.lean`).
-- **P21–P22 (Exceptional Jordan `h3(O)/F4`, Hierarchy Red-Team, Exascale Benchmarks & Production Interfaces):** Direct verification of the Albert–Zelmanov `n <= 3` cut, honest non-SUSY hierarchy fine-tuning (`10^8–10^18`), live 4D nonlinear BD MC (`T_sweep ~ N^2.68`), 2-vertex 256D Fidkowski–Kitaev adiabatic SMG path (`min Delta E = 2.00 t > 0`), and live-verified `CAMB 2.0.5` / `Cobaya` / `Mathlib` interfaces (`interfaces/`).
+## What Is New in v3.1 (P23 + Purified Theory Dictionary v2.0)
+- **Lean 4.36.0 (`P23_CausalPotentialCoherence.lean`, 29 -> 33 `#print axioms`):** Machine-proves Lorentzian maximal-chain super-additivity (`L_max(x,z) >= L_max(x,y) + L_max(y,z)`), strict irreversible monotonicity, an explicit 4-event causal-diamond counterexample refuting shortest-chain proper time (`1 < 3`), and the irremovable gravitational decoherence floor (`Gamma_total >= E_G/hbar > 0` for all `eta > 0`).
+- **P23 Live Quantitative Audit (`p23_causal_potential_coherence_eotwash_audit.py`):**
+  1. 4D Minkowski diamonds (`N=64..1024`) confirm Brightwell–Gregory scaling `L_max ~ N^0.271` (analytic `N^{1/4}`, `97.9%` strict super-additivity) vs `L_min == 1` collapse;
+  2. Exact Baumgratz–Cramer–Plenio relative entropy of coherence `C_rel(rho) = S(rho || rho_diag)` decays strictly monotonically under P2 gravitational pointer-basis dephasing (while reversed `S(rho_diag || rho)` diverges to `+inf` on pure states), confirming dual D1 (imaginary oscillation + real dissipation) dynamics;
+  3. Quantifies the dark-energy/CKN holographic twin scale (`lambda_Lambda = 87.24 um`, ratio `2.071`), proves the Eot-Wash 2020 positive-Yukawa wrong-sign blind spot (`alpha_best = 0.0` for `alpha >= 0`), and honestly corrects the signed Yukawa equivalent scale to `27.48 um` (not `7.1 um` noise);
+  4. Maps the irremovable optomechanical metrology ceiling (`100 nm` diamond `2.11e5 s` vs BMV `10^-14 kg` diamond `0.455 s`) and proves Casimir force dominates ASS5 micro-gravity by `2.55e4x` (`20 um`) to `1.68e6x` (`5 um`), formally quarantining micro-gravity bearings and room-temperature gravity-shielded qubits in Cabinet 3.
+- **Purified Theory Dictionary (`docs/连续本体因果生长框架_理论大辞典_v2.0.md`) & Master Manifesto (`v3.1.md`):** Preserves all valid worldview pedagogy, Double-Ruler Principle, and strict Anti-Pseudo-Reduction Firewall while repairing all 5 red-team bugs.
 
 ## Standalone Reproduction
 ```bash
 cd scripts
 python run_all_v1_checks.py
 ```
-Requires Python 3.10+ (`numpy`, `scipy`, `matplotlib`, `camb`, `emcee`) and Lean 4.36.0 (`lake build` in `lean4_formal/`).
